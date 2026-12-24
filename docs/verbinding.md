@@ -1,6 +1,6 @@
 # Verbinding 1.0.0
 
-Dit deel is in alle P2000-projecten op een ESP32-C3 precies gelijk: [Lichtkrant Klein](https://github.com/paulvanderheijden90/ESP32-C3-MQTT-Lichtkrant-Klein), [Lichtkrant Groot](https://github.com/paulvanderheijden90/ESP32-C3-MQTT-Lichtkrant-Groot) en [Spreker](https://github.com/paulvanderheijden90/ESP32-C3-MQTT-Spreker). De code staat in `algemeen.h` en `update.h`. Wat het product zelf doet, staat in [product.md](product.md).
+Dit deel is in alle P2000-projecten op een ESP32-C3 precies gelijk: [Lichtkrant Klein](https://github.com/paulvanderheijden90/ESP32-C3-MQTT-Lichtkrant-Klein), [Lichtkrant Groot](https://github.com/paulvanderheijden90/ESP32-C3-MQTT-Lichtkrant-Groot) en [Spreker](https://github.com/paulvanderheijden90/ESP32-C3-MQTT-Spreker). De code staat in `algemeen.h` en `bijwerken.h`. Wat het product zelf doet, staat in [product.md](product.md).
 
 ## Hoe het werkt
 
@@ -123,6 +123,6 @@ De reden van de laatste start staat bij `info`.
 
 ## Code veranderen
 
-`algemeen.h`, `update.h` en `mqtt_ca.h` moeten in alle drie de projecten gelijk blijven, `lichtkrant.h` bij Klein en Groot. Verander je iets, verhoog dan `ALGEMEEN_VERSIE`, kopieer het bestand naar alle drie en verhoog ook daar `VERSIE`. Pas dan halen de bordjes het op.
+`algemeen.h`, `bijwerken.h` en `mqtt_ca.h` moeten in alle drie de projecten gelijk blijven, `lichtkrant.h` bij Klein en Groot. Verander je iets, verhoog dan `ALGEMEEN_VERSIE`, kopieer het bestand naar alle drie en verhoog ook daar `VERSIE`. Pas dan halen de bordjes het op.
 
 Bekende beperking: bij ntfy controleert het bordje het certificaat van de server niet, bij MQTT en updates wel.

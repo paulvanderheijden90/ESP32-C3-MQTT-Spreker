@@ -1,7 +1,7 @@
 // ============================================================
 // algemeen.h - gedeelde code van de P2000-projecten op een ESP32-C3
 //
-// Dit bestand, update.h en mqtt_ca.h zijn in alle projecten precies gelijk: Spreker, Lichtkrant
+// Dit bestand, bijwerken.h en mqtt_ca.h zijn in alle projecten precies gelijk: Spreker, Lichtkrant
 // Groot en Lichtkrant Klein. Pas ze niet in 1 project aan. Verander je iets, verhoog dan
 // ALGEMEEN_VERSIE en kopieer ze naar alle drie.
 //
@@ -199,7 +199,7 @@ volatile uint32_t nWifiWeg = 0, nVol = 0;
 volatile uint32_t mqttLeeft = 0, ntfyLeeft = 0;   // laatste teken van leven van de taken
 int ldrWaarde = -1;
 
-// bijwerken, zie update.h
+// bijwerken, zie bijwerken.h
 volatile bool updateBezig = true;                // MQTT en ntfy wachten zolang dit true is
 volatile bool updateWens = false;                // zo snel mogelijk kijken
 volatile int  updateProcent = -1;                // 0..100 tijdens het ophalen
@@ -512,7 +512,7 @@ void watchdogStart() {
   enableLoopWDT();
 }
 
-#include "update.h"
+#include "bijwerken.h"
 
 // ---------- Lichtsensor ----------
 int ldrLees() {

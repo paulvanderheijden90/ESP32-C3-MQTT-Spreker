@@ -1,5 +1,5 @@
 // ============================================================
-// update.h - nieuwe versie ophalen van GitHub. In alle drie de projecten gelijk.
+// bijwerken.h - nieuwe versie ophalen van GitHub. In alle drie de projecten gelijk.
 //
 // Bij elke start en elke keer dat de wifi terugkomt kijkt het bordje eerst of er een nieuwere
 // versie is. MQTT en ntfy wachten zo lang: drie beveiligde verbindingen tegelijk passen niet in
