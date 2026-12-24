@@ -1,0 +1,21 @@
+# systemd-service voor het spraakprogramma
+#   sudo cp /home/pi/spreker/p2000-spraak.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now p2000-spraak
+
+[Unit]
+Description=P2000 Spreker - spraak
+After=network-online.target mosquitto.service
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/spreker
+ExecStart=/home/pi/spreker/venv/bin/python -u /home/pi/spreker/p2000_spraak.py
+KillSignal=SIGINT
+TimeoutStopSec=15
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
