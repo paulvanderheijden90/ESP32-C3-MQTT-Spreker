@@ -5,16 +5,16 @@ Alles wat alleen bij dit product hoort. Wifi, MQTT, ntfy en leds staan in [verbi
 ## Wat doet hij
 
 ```
-P2000/spraak ──> pi/p2000_spraak.py ──> MQTT en ntfy ──> ESP32-C3 ──> versterker ──> 4 speakers
+P2000/melding ──> pi/p2000_spraak.py ──> MQTT en ntfy ──> ESP32-C3 ──> versterker ──> 4 speakers
 ```
 
 | Bericht | Wat je hoort | Uitgang "bij elke melding" |
 | --- | --- | --- |
-| melding op `P2000/spraak` | kazerne-alarm, dan 2 keer de tekst | aan |
+| uitruk Steenbergen | kazerne-alarm, dan 2 keer de tekst | aan |
 | regionaal proefalarm | 4 piepjes, dan 2 keer een vaste zin | **uit** |
 
-- De ontvanger op de Pi zet een uitruk van Steenbergen, het huisalarm en het regionale proefalarm op `P2000/spraak`. Kiezen doe je daar met `SPRAAK` in `config.py`.
-- **Alles** op `P2000/spraak` wordt voorgelezen, als gewone tekst of JSON. Er zit geen filter in.
+- Alle meldingen staan op `P2000/melding`. Een uitruk van Steenbergen en het regionale proefalarm leest hij voor, de rest niet.
+- Zelf iets laten voorlezen: stuur `melding <tekst>` naar `esp/cmd/spreker`.
 - Het geluid komt via MQTT. Is dat niet compleet, dan haalt hij het na ongeveer 2,5 seconden bij ntfy op.
 - De 12 V van de versterker gaat aan zodra er een melding binnenkomt en 5 seconden na het spreken weer uit.
 - **Donker** (30 seconden): hij blijft stil, **ook bij een uitruk**. De melding komt later niet alsnog.

@@ -9,7 +9,7 @@
 // ============================================================
 
 #define UPDATE_AAN    1      // 1 = bij het starten en als de wifi terugkomt een nieuwe versie ophalen
-#define MQTT_LOG      1      // 1 = logboek ook via MQTT (esp/status/<APPARAAT>/log), 0 = alleen USB
+#define MQTT_LOG      1      // 1 = logboek ook via MQTT (esp/status/<APPARAAT>), 0 = alleen USB
 #define NTFY_AAN      1      // 1 = ook via ntfy ontvangen, 0 = alleen MQTT
 #define MAX_OUD_SEC   120    // melding die later dan dit binnenkomt overslaan, in seconden
 

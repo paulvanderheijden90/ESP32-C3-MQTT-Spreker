@@ -3,8 +3,7 @@
 # MQTT (de Mosquitto op deze Pi)
 MQTT_HOST = "localhost"
 MQTT_PORT = 1883
-MQTT_SPRAAK = "P2000/spraak"      # ELKE melding hier wordt voorgelezen, gewone tekst of JSON
-MQTT_MELDING = "P2000/melding"    # hiervan alleen het regionale proefalarm (type "proef")
+MQTT_MELDING = "P2000/melding"    # hij leest elke uitruk Steenbergen en elk proefalarm voor
 MQTT_AUDIO = "esp/cmd/spreker/audio"  # hier gaat het geluid naartoe
 MQTT_CMD = "esp/cmd/spreker"      # "melding <tekst>" leest die tekst voor
 
