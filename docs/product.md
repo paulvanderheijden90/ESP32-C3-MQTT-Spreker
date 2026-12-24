@@ -105,6 +105,6 @@ Alle sprekers krijgen hetzelfde geluid van `esp/cmd/spreker/audio`, welke naam j
 | Begin van het alarm mist | `VERSTERKER_START_MS` hoger |
 | Brom | aardlusfilter tussen PCM5102 en audiokabel |
 | `flashgeheugen werkt niet` | `partitions.csv` moet in de map staan |
-| Extern scherm blijft zwart | klopt de rij op de print? Bij zelf bedraden: `SCL` op pin 5, `SDA` op pin 6. Het logboek zegt bij het starten `extern scherm gevonden` |
+| Extern scherm blijft zwart | staat er `GND VCC SCL SDA` op het scherm? Bij zelf bedraden: `SCL` op pin 5, `SDA` op pin 6. Het logboek zegt bij het starten `extern scherm gevonden` |
 | Extern scherm: sneeuw of een rare rand | zet `SCHERM_EXTERN` op `2` (0,96 inch) of `3` (1,3 inch) |
 | Er komt niets binnen | draait `p2000_spraak.py`? Als service: `systemctl is-active p2000-spraak`. Kijk in `spraak_log.txt` op de Pi |
