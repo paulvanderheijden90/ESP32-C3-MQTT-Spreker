@@ -15,6 +15,7 @@ Eerste versie.
 - Krijgt het geluid via MQTT en ntfy. Wat het eerst compleet is wordt gespeeld.
 - Schakelt de 12 V van de versterker alleen in als er een melding is.
 - Haalt zelf een nieuwe versie op van GitHub en laat dat zien op het OLED. Werkt die niet, dan komt de vorige terug.
+- Stuurt zijn status en logboek samen naar `esp/status/<APPARAAT>`.
 - Wifi en logins staan apart in `geheim.h`. Het bordje bewaart zijn instellingen, een update verandert ze niet.
 - Herstart zelf als hij vastloopt of een uur geen verbinding heeft. Te oude meldingen slaat hij over.
 - Extern scherm (0,96 of 1,3 inch) op dezelfde pinnen als het schermpje van de C3, met draden of direct op de print. Een scherm van 0,96 inch valt helemaal binnen de print. Allebei tegelijk kan ook.

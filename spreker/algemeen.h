@@ -172,7 +172,7 @@ bool eigenBezig();                                              // er loopt een 
 bool mqttAan = false;                                            // er is een MQTT_HOST ingevuld
 const uint16_t MQTT_POORT = 8883;                                // TLS
 #define NTFY_HOST "ntfy.sh"
-char mqttStatus[48], mqttLogboek[48], mqttCmd[48], mqttIn[2][48];   // kanalen van dit bordje, zie kanalenMaken()
+char mqttStatus[48], mqttCmd[48], mqttIn[2][48];   // kanalen van dit bordje, zie kanalenMaken()
 
 const int PIN_LED1 = 1, PIN_LED2 = 20;            // LED 1 = MQTT, LED 2 = ntfy
 const int PIN_LED_INTERN = 8;                     // actief laag
@@ -402,7 +402,7 @@ void mqttTaak(void*) {
       mqtt.loop();
       String* regel;
       for (int i = 0; i < 4 && logRij && xQueueReceive(logRij, &regel, 0) == pdTRUE; i++) {
-        mqtt.publish(mqttLogboek, regel->c_str(), false);
+        mqtt.publish(mqttStatus, regel->c_str(), false);   // niet bewaren: op de broker blijft online of offline staan
         delete regel;
       }
       for (int i = 0; i < 2; i++) if (inMelden[i]) {
@@ -796,7 +796,6 @@ void monitorStap() {
 void kanalenMaken() {
   mqttAan = mqttHost[0] != 0;
   snprintf(mqttStatus, sizeof(mqttStatus), "esp/status/%s", apparaat);
-  snprintf(mqttLogboek, sizeof(mqttLogboek), "esp/status/%s/log", apparaat);
   snprintf(mqttCmd, sizeof(mqttCmd), "esp/cmd/%s", apparaat);
   for (int i = 0; i < 2; i++) snprintf(mqttIn[i], sizeof(mqttIn[i]), "esp/status/%s/in%d", apparaat, i + 1);
 }

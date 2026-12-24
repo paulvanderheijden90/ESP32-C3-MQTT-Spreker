@@ -72,8 +72,7 @@ Een bordje dat maanden aan staat kijkt dus niet vanzelf. Stuur dan `update`.
 | Kanaal | Richting | Inhoud |
 | --- | --- | --- |
 | `esp/cmd/<APPARAAT>` | naar het bordje | opdrachten |
-| `esp/status/<APPARAAT>` | van het bordje | `online` of `offline` |
-| `esp/status/<APPARAAT>/log` | van het bordje | logboek en antwoorden |
+| `esp/status/<APPARAAT>` | van het bordje | `online` of `offline`, het logboek en antwoorden |
 | `esp/status/<APPARAAT>/in1`, `in2` | van het bordje | stand van een ingang, `aan` of `uit` |
 
 ## Opdrachten
@@ -81,7 +80,7 @@ Een bordje dat maanden aan staat kijkt dus niet vanzelf. Stuur dan `update`.
 Typ ze in de seriële monitor (115200 baud, regeleinde *Newline*) of stuur ze via MQTT. Op de Pi:
 
 ```bash
-mosquitto_sub -t esp/status/esp_lichtkrant_kazerne/log          # venster 1: meelezen
+mosquitto_sub -t esp/status/esp_lichtkrant_kazerne              # venster 1: meelezen
 mosquitto_pub -t esp/cmd/esp_lichtkrant_kazerne -m "status"     # venster 2: opdracht sturen
 ```
 
