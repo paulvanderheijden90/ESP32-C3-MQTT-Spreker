@@ -57,7 +57,7 @@ Vervang `raspberrypi.local` door het adres van je Pi.
    sudo systemctl enable --now p2000-spraak
    ```
 
-De [ontvanger](https://github.com/paulvanderheijden90/Rpi-P2000-home) moet de nieuwste van GitHub zijn: die zet de uitruk en het proefalarm op `P2000/spraak`.
+De [ontvanger](https://github.com/paulvanderheijden90/Rpi-P2000-home) zet elke melding op `P2000/melding` en geeft daarbij aan of de spreker hem voorleest.
 
 ### Op de ESP32-C3
 
@@ -83,5 +83,5 @@ De [ontvanger](https://github.com/paulvanderheijden90/Rpi-P2000-home) moet de ni
 **Testen**, vanaf de Pi:
 
 ```bash
-mosquitto_pub -t P2000/spraak -m "P 1 Brand woning Grote Kerkstraat Steenbergen NB 201634 201681"
+mosquitto_pub -t esp/cmd/spreker -m "melding P 1 Brand woning Grote Kerkstraat Steenbergen NB 201634 201681"
 ```
