@@ -3,7 +3,7 @@
 # MQTT (de Mosquitto op deze Pi)
 MQTT_HOST = "localhost"
 MQTT_PORT = 1883
-MQTT_MELDING = "P2000/melding"    # wat hij voorleest kies je met SPRAAK in config.py van de ontvanger
+MQTT_MELDING = "P2000/melding"    # hij leest elke uitruk Steenbergen en elk proefalarm voor
 MQTT_AUDIO = "esp/cmd/spreker/audio"  # hier gaat het geluid naartoe
 MQTT_CMD = "esp/cmd/spreker"      # "melding <tekst>" leest die tekst voor
 

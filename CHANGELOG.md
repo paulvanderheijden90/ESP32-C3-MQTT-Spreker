@@ -5,7 +5,7 @@
 De code van het bordje blijft 1.0.0.
 
 - `p2000-spraak.service`: het spraakprogramma start vanzelf met de Pi mee.
-- Het spraakprogramma leest de uitruk, het huisalarm en het proefalarm nu van `P2000/melding`. Het kanaal `P2000/spraak` is vervallen.
+- Het spraakprogramma leest de uitruk van Steenbergen en het proefalarm nu van `P2000/melding`. Het kanaal `P2000/spraak` is vervallen.
 
 ## 1.0.0 - 24 december 2026
 

@@ -10,10 +10,10 @@ P2000/melding ──> pi/p2000_spraak.py ──> MQTT en ntfy ──> ESP32-C3 �
 
 | Bericht | Wat je hoort | Uitgang "bij elke melding" |
 | --- | --- | --- |
-| uitruk of huisalarm | kazerne-alarm, dan 2 keer de tekst | aan |
+| uitruk Steenbergen | kazerne-alarm, dan 2 keer de tekst | aan |
 | regionaal proefalarm | 4 piepjes, dan 2 keer een vaste zin | **uit** |
 
-- Alle meldingen staan op `P2000/melding`. De ontvanger op de Pi geeft per melding aan of hij wordt voorgelezen: een uitruk van Steenbergen, het huisalarm en het regionale proefalarm. Kiezen doe je daar met `SPRAAK` in `config.py`. Het proefalarm leest hij altijd voor.
+- Alle meldingen staan op `P2000/melding`. Een uitruk van Steenbergen en het regionale proefalarm leest hij voor, de rest niet.
 - Zelf iets laten voorlezen: stuur `melding <tekst>` naar `esp/cmd/spreker`.
 - Het geluid komt via MQTT. Is dat niet compleet, dan haalt hij het na ongeveer 2,5 seconden bij ntfy op.
 - De 12 V van de versterker gaat aan zodra er een melding binnenkomt en 5 seconden na het spreken weer uit.

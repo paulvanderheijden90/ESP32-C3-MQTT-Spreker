@@ -1,13 +1,13 @@
 # ============================================================
 # Rpi P2000 home - Spraak, versie 1.0
 #
-# Los programma. Luistert op P2000/melding en leest voor wat van de ontvanger voorgelezen
-# mag worden ("voorlezen" in het bericht, kiezen met SPRAAK in zijn config.py). Maakt van de tekst geluid met Piper en
+# Los programma. Luistert op P2000/melding en leest elke uitruk van Steenbergen (type
+# "brwstb") en elk proefalarm (type "proef") voor. Maakt van de tekst geluid met Piper en
 # stuurt dat in stukjes naar esp/cmd/spreker/audio. Hetzelfde geluid gaat ook als bijlage naar ntfy, als
 # tweede weg. De ESP32-C3 met versterker speelt af wat het eerst binnen is.
 #
-# Het regionale proefalarm (type "proef") leest hij altijd voor
-# met dezelfde zin. De ESP speelt dan 4 piepjes in plaats van het kazerne-alarm.
+# Het proefalarm krijgt altijd dezelfde zin. De ESP speelt dan 4 piepjes in plaats van
+# het kazerne-alarm.
 #
 # Ontvanger, Telegram en de lichtkranten blijven zoals ze zijn.
 # Instellingen staan in config.py (zie config_voorbeeld.py).
@@ -71,7 +71,6 @@ MAX_SECONDEN = 17            # langer past niet in het geheugen van de ESP
 KOP = struct.Struct("<4sIIHHHHII")
 
 PROEF_ZIN = "regionaal Proefalarm Brandweer Midden en West-Brabant"
-PROEF_VENSTER = 60           # seconden: hetzelfde proefalarm nog een keer overslaan
 
 log = logging.getLogger("spraak")
 log.setLevel(logging.INFO)
@@ -116,7 +115,8 @@ def kern(m):
     tekst = re.sub(r"\b\d{5,6}\b", " ", tekst)             # voertuig- en ritnummers
     tekst = re.sub(r"\bNB\b", " ", tekst)
     tekst = re.sub(r"\s+\d{4}\s*$", "", tekst)             # postcodecijfers achteraan
-    return re.sub(r"\s+", " ", tekst).strip(" .,")
+    tekst = re.sub(r"\s+", " ", tekst).strip(" .,")
+    return tekst or str(m.get("tekst") or "").strip()      # niets over: dan de hele tekst
 
 
 def lees_tekst(tekst):
@@ -150,14 +150,6 @@ def maak_zin(m):
         delen.append(("Voertuig " if len(nummers) == 1 else "Voertuigen ")
                      + ", ".join(nummers) + ".")
     return " ".join(delen)
-
-
-def is_proef(m):
-    """Regionaal proefalarm? Aan het type, of aan het woord in de tekst."""
-    types = m.get("types")
-    if isinstance(types, list) and "proef" in types:
-        return True
-    return bool(re.search(r"proef\s?alarm", f"{m.get('spraak') or ''} {m.get('tekst') or ''}", re.I))
 
 
 def proef_melding(m):
@@ -320,52 +312,23 @@ def bij_verbreken(client, *args):
     log.warning("MQTT-verbinding weg, opnieuw verbinden als dat niet de bedoeling was")
 
 
-laatste_proef = None                             # wanneer het vorige proefalarm in de rij ging
-
-
-# Een ontvanger zonder "voorlezen" in het bericht (oude code): dan gelden deze soorten
-VOORLEZEN = {"brwstb", "homealarm", "proef"}
-
-
-def mag_voorlezen(m):
-    types = m.get("types") or []
-    return bool(m.get("voorlezen", not VOORLEZEN.isdisjoint(types))) or "proef" in types
-
-
-def proef_in_rij(m):
-    """Het proefalarm kan vlak na elkaar vaker binnenkomen: 1 keer voorlezen."""
-    global laatste_proef
-    nu = time.monotonic()
-    if laatste_proef is not None and nu - laatste_proef < PROEF_VENSTER:
-        log.info("proefalarm nog een keer, overgeslagen")
-        return
-    rij.put_nowait(proef_melding(m))
-    laatste_proef = nu
-    log.info("proefalarm ontvangen: %s", m.get("tekst"))
-
-
 def bij_bericht(client, userdata, msg):
     try:
         if msg.retain:                           # bewaard bericht, dus niet nieuw
             return
-        if msg.topic == MQTT_CMD:                # "melding <tekst>": deze tekst voorlezen
-            opdracht = msg.payload.decode("utf-8", "ignore").strip()
-            if opdracht.lower().startswith("melding "):
-                m = lees_tekst(opdracht[8:])
-                rij.put_nowait(proef_melding(m) if is_proef(m) else m)
-                log.info("opdracht: %s", opdracht)
-            return
-        m = json.loads(msg.payload)
-        if not mag_voorlezen(m):
-            return
-        if is_proef(m):
-            proef_in_rij(m)
-            return
-        if not kern(m):
-            log.warning("leeg bericht op %s", MQTT_MELDING)
-            return
-        rij.put_nowait(m)
-        log.info("melding ontvangen: %s", m.get("tekst"))
+        tekst = msg.payload.decode("utf-8", "replace").strip()
+        if msg.topic == MQTT_CMD:                # "melding <tekst>": zelf iets laten voorlezen
+            if not tekst.lower().startswith("melding "):
+                return
+            m = lees_tekst(tekst[8:])
+            proef = "proefalarm" in tekst.lower()
+        else:                                    # P2000/melding
+            m = json.loads(tekst)
+            proef = "proef" in m["types"]
+            if not proef and "brwstb" not in m["types"]:
+                return
+        rij.put_nowait(proef_melding(m) if proef else m)
+        log.info("ontvangen: %s", m.get("tekst"))
     except queue.Full:
         log.error("te veel meldingen tegelijk, deze is overgeslagen")
     except Exception:

@@ -57,7 +57,7 @@ Vervang `raspberrypi.local` door het adres van je Pi.
    sudo systemctl enable --now p2000-spraak
    ```
 
-De [ontvanger](https://github.com/paulvanderheijden90/Rpi-P2000-home) zet elke melding op `P2000/melding` en geeft daarbij aan of de spreker hem voorleest.
+De [ontvanger](https://github.com/paulvanderheijden90/Rpi-P2000-home) zet elke melding op `P2000/melding`.
 
 ### Op de ESP32-C3
 

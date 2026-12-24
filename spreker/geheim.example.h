@@ -6,7 +6,7 @@
 #define WIFI_SSID     "JOUW_WIFI"               // <<< NAAM VAN DE WIFI (2,4 GHz)
 #define WIFI_PASSWORD "JOUW_WACHTWOORD"         // <<< HIER HET WIFI-WACHTWOORD
 
-#define APPARAAT      "spreker"                   // <<< EIGEN naam per bordje: letters, cijfers en streepjes, hoogstens 30
+#define APPARAAT      "esp_spreker_thuis"  // <<< EIGEN naam per bordje: letters, cijfers en streepjes (_ of -), hoogstens 30
 
 #define MQTT_HOST     "ADRES_VAN_DE_BROKER"     // <<< ADRES BIJ EMQX, leeg ("") = MQTT uit
 #define MQTT_USER     "JOUW_EMQX_LOGIN"         // <<< HIER DE EMQX-LOGIN, let op hoofdletters

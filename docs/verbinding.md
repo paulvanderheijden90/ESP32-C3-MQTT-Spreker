@@ -81,11 +81,11 @@ Een bordje dat maanden aan staat kijkt dus niet vanzelf. Stuur dan `update`.
 Typ ze in de seriële monitor (115200 baud, regeleinde *Newline*) of stuur ze via MQTT. Op de Pi:
 
 ```bash
-mosquitto_sub -t esp/status/klein/log          # venster 1: meelezen
-mosquitto_pub -t esp/cmd/klein -m "status"     # venster 2: opdracht sturen
+mosquitto_sub -t esp/status/esp_lichtkrant_kazerne/log          # venster 1: meelezen
+mosquitto_pub -t esp/cmd/esp_lichtkrant_kazerne -m "status"     # venster 2: opdracht sturen
 ```
 
-Vul in plaats van `klein` de naam van jouw bordje in. Gebruik nooit `-r`: dan blijft de opdracht op de broker staan.
+Vul in plaats van `esp_lichtkrant_kazerne` de naam van jouw bordje in. Gebruik nooit `-r`: dan blijft de opdracht op de broker staan.
 
 | Opdracht | Wat |
 | --- | --- |
