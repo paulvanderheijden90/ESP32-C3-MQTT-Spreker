@@ -38,7 +38,7 @@ Vervang `raspberrypi.local` door het adres van je Pi.
 2. Op je Mac, in de map `pi` van dit project:
 
    ```bash
-   scp p2000_spraak.py config_voorbeeld.py pi@raspberrypi.local:/home/pi/spreker/
+   scp p2000_spraak.py config_voorbeeld.py p2000-spraak.service pi@raspberrypi.local:/home/pi/spreker/
    ```
 
 3. Op de Pi. `config.py` hoeft alleen de eerste keer:
@@ -48,6 +48,16 @@ Vervang `raspberrypi.local` door het adres van je Pi.
    cp -n config_voorbeeld.py config.py
    venv/bin/python p2000_spraak.py
    ```
+
+4. Werkt het? Stop met Ctrl+C en laat het voortaan vanzelf starten, ook na een herstart van de Pi:
+
+   ```bash
+   sudo cp /home/pi/spreker/p2000-spraak.service /etc/systemd/system/
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now p2000-spraak
+   ```
+
+De [ontvanger](https://github.com/paulvanderheijden90/Rpi-P2000-home) moet versie 1.0.1 of hoger zijn: die zet de uitruk en het proefalarm op `P2000/spraak`.
 
 ### Op de ESP32-C3
 

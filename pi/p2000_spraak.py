@@ -1,8 +1,8 @@
 # ============================================================
 # Rpi P2000 home - Spraak, versie 1.0
 #
-# Los programma. Leest elke melding op P2000/spraak voor; die zijn
-# al gefilterd, dus hier zit geen filter. Maakt van de tekst geluid met Piper en
+# Los programma. Leest elke melding op P2000/spraak voor. De ontvanger op de Pi
+# zet daar alleen de uitruk, het huisalarm en het proefalarm op, dus hier zit geen filter. Maakt van de tekst geluid met Piper en
 # stuurt dat in stukjes naar esp/cmd/spreker/audio. Hetzelfde geluid gaat ook als bijlage naar ntfy, als
 # tweede weg. De ESP32-C3 met versterker speelt af wat het eerst binnen is.
 #
@@ -383,7 +383,7 @@ def main():
     slot = een_keer()                            # vasthouden zolang het programma draait
     log.info("P2000 spraak %s gestart", VERSIE)
     if not (os.path.isfile(STEM) and os.path.isfile(STEM + ".json")):
-        log.error("stem niet gevonden: %s (en .json). Zie stap 4 van de installatie", STEM)
+        log.error("stem niet gevonden: %s (en .json). Zie stap 1 van de installatie in README.md", STEM)
         sys.exit(1)
     stem = PiperVoice.load(STEM)
     t0 = time.monotonic()
