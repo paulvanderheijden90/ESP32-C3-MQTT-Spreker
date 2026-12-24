@@ -38,7 +38,7 @@ Bij een upload via USB bewaart het bordje alles uit die twee bestanden. Een upda
 | `LDR_LICHT`, `LDR_DONKER` | `800`, `500` | grens licht en donker, meten met opdracht `ldr` |
 | `DONKER_SEC` | `30` | zo lang donker voordat hij uitgaat |
 | `SCHERM` | `1` | scherm op SDA 5 en SCL 6: `0` geen, `1` schermpje van de C3, `2` 0,96 inch (SSD1306), `3` 1,3 inch (SH1106) |
-| `SCHERM_EXTERN` | `3` | extern scherm, gekruist op SCL 5 en SDA 6: `0` geen, `2` 0,96 inch, `3` 1,3 inch. Zit er geen, dan maakt dat niet uit |
+| `SCHERM_EXTERN` | `2` | extern scherm, gekruist op SCL 5 en SDA 6: `0` geen, `2` 0,96 inch, `3` 1,3 inch. Zit er geen, dan maakt dat niet uit |
 
 ## Leds
 

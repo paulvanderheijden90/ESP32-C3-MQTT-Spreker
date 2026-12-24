@@ -63,7 +63,7 @@ Neem voor modules op de 5V-pinnen samen niet meer dan ongeveer 1 A, en 0,1 A uit
 
 ## Extern scherm
 
-Een scherm van 1,3 inch (SH1106) of 0,96 inch (SSD1306) met 4 pinnen (I²C) past op `SCHERM`: met een kabel of direct op de print. Het gebruikt pin 5 en 6, dezelfde als het schermpje van de C3. Je offert dus geen pinnen op. Het bordje ziet zelf welk scherm erop zit. Zitten ze er allebei, dan werken ze allebei.
+Een scherm van 0,96 inch (SSD1306) of 1,3 inch (SH1106) met 4 pinnen (I²C) past op `SCHERM`: met een kabel of direct op de print. Het gebruikt pin 5 en 6, dezelfde als het schermpje van de C3. Je offert dus geen pinnen op. Het bordje ziet zelf welk scherm erop zit. Zitten ze er allebei, dan werken ze allebei.
 
 **`SCHERM` heeft 2 rijen. Soldeer er maar 1:** kijk wat er op jouw scherm staat.
 
@@ -74,10 +74,10 @@ Een scherm van 1,3 inch (SH1106) of 0,96 inch (SSD1306) met 4 pinnen (I²C) past
 
 > **Verkeerde rij = plus en min omgedraaid.** Dan gaat het scherm stuk.
 
-- **Direct erop:** soldeer een female header van 4 pinnen. Het scherm steekt ongeveer 2 cm buiten de onderrand van de print. Zet het op hoogte vast, zodat het geen soldeerpunten raakt.
+- **Direct erop:** soldeer een female header van 4 pinnen. Het scherm steekt ongeveer 1,5 cm (0,96 inch) of 2 cm (1,3 inch) buiten de onderrand van de print. Zet het op hoogte vast, zodat het geen soldeerpunten raakt.
 - **Met kabel:** soldeer 4 male pinnen en verbind elke pin met dezelfde naam op het scherm. Houd de kabel kort, hoogstens ongeveer 20 cm.
 - **Zelf bedraden, bijvoorbeeld op `EXTRA PINNEN`:** `SCL` van het scherm op pin **5** en `SDA` op pin **6**. Dat is gekruist ten opzichte van het schermpje van de C3, en daardoor storen ze elkaar niet.
-- 0,96 inch? Zet `SCHERM_EXTERN` op `2` in `config.h`.
+- 0,96 inch werkt meteen. Heb je 1,3 inch, zet dan `SCHERM_EXTERN` op `3` in `config.h`.
 - De kastjes hebben geen venster voor een extern scherm.
 
 ## Extra pinnen

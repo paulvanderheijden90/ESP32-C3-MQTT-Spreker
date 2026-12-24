@@ -79,7 +79,7 @@
 #define SCHERM 1
 #endif
 #ifndef SCHERM_EXTERN
-#define SCHERM_EXTERN 3
+#define SCHERM_EXTERN 2
 #endif
 
 struct Instelling {

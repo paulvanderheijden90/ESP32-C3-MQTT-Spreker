@@ -62,8 +62,8 @@ Samen € 30,60, zonder de PCM5102 en de buck.
 | ☐ | ESP plek A | 1 | ESP32-C3 met 0,42 inch OLED, in plaats van de Super Mini | niet nagekeken |  |
 | ☐ | IN/UIT 1 en 2 | 2 | Relais- of MOSFET-module, hoog-actief, schakelt op 3,3 V, naar keuze | niet nagekeken |  |
 | ☐ | SCHERM | 1 | Female header 4 pins (of een langere op maat knippen), als je scherm direct op de print komt | niet nagekeken |  |
-| ☐ | SCHERM | 1 | OLED 1,3 inch (SH1106, I²C, 4 pinnen), naar keuze | niet nagekeken |  |
-| ☐ | SCHERM | 1 | of: OLED 0,96 inch (SSD1306), zet dan `SCHERM_EXTERN` op 2 | niet nagekeken | [TinyTronics](<https://www.tinytronics.nl/nl/displays/oled/0.96-inch-oled-display-128*64-pixels-wit-i2c>) |
+| ☐ | SCHERM | 1 | OLED 0,96 inch (SSD1306, I²C, 4 pinnen), naar keuze | niet nagekeken | [TinyTronics](<https://www.tinytronics.nl/nl/displays/oled/0.96-inch-oled-display-128*64-pixels-wit-i2c>) |
+| ☐ | SCHERM | 1 | of: OLED 1,3 inch (SH1106), zet dan `SCHERM_EXTERN` op 3 | niet nagekeken |  |
 
 De weerstandset, diodeset, elco's, condensatoren en jumpers heb je misschien al over van je andere printen.
 
