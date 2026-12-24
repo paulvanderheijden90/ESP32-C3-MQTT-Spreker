@@ -1,0 +1,7 @@
+**/geheim.h
+config.py
+*.onnx
+*.onnx.json
+venv/
+spraak_log.txt*
+*.lock

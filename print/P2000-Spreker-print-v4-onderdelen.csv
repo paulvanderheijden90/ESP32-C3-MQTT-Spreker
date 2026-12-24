@@ -1,0 +1,40 @@
+Groep,Plek,Aantal,Onderdeel,Prijs,Winkel,Link
+1. Hoofdonderdelen,versterker,1,"Versterker AK170, 12 V, 2 × 20 W, 12,5 × 7,5 × 4 cm","€ 12,05",Amazon.nl,https://www.amazon.nl/-/en/Power-Amplifier-AK170-Resolution-Distortion/dp/B083M3NYYS
+1. Hoofdonderdelen,J4,1,"PCM5102-module, paars, 32 × 17 mm (GY-PCM5102)",heb je op het oog,"Amazon.nl, merk GERUI, 3 stuks",
+1. Hoofdonderdelen,U1,1,"Buck-module 5 V 3 A, 20 × 11 mm, 4,5 tot 20 V in",heb je al,"Amazon.nl, merk GERUI, 10 stuks",
+1. Hoofdonderdelen,ESP plek B,1,ESP32-C3 SuperMini Plus met headers,"€ 5,00",TinyTronics,https://www.tinytronics.nl/en/development-boards/microcontroller-boards/with-wi-fi/esp32-c3-supermini-plus-development-board-with-soldered-headers
+1. Hoofdonderdelen,voeding,1,"Voeding 12 V 5 A, plug 5,5 × 2,1 mm, met netsnoer","€ 11,95",Otronic,https://www.otronic.nl/nl/12v-5a-voeding-adapter.html
+1. Hoofdonderdelen,kastje,1,"DC-chassisdeel metaal 5,5 × 2,1 mm (DC-099)","€ 0,75",TinyTronics,https://www.tinytronics.nl/en/cables-and-connectors/connectors/dc-jack
+1. Hoofdonderdelen,kastje,1,"Zekeringhouder inbouw 5 × 20 mm, 10 A","€ 0,85",Bits & Parts,https://www.bitsandparts.nl/Zekeringhouder-Inbouw-5x20mm-p118816
+2. Voor print v4,print,1,"Print v4, 103,5 × 60 mm (zie print/README.md)",niet nagekeken,Aisler of JLCPCB,
+2. Voor print v4,Q3,1,"P-MOSFET IRF4905, TO-220 (schakelt de versterker)","€ 1,50",TinyTronics,https://www.tinytronics.nl/en/components/mosfets-fets/irf4905pbf-p-channel-mosfet-55v-74a
+2. Voor print v4,Q1,1,"Transistor BC557 (PNP), TO-92",niet nagekeken,,
+2. Voor print v4,Q2,1,"Transistor SS8050 (NPN), TO-92",niet nagekeken,,
+2. Voor print v4,D3,1,"Diode 1N5408, 3 A (beveiliging tegen omgedraaide voeding)",niet nagekeken,,
+2. Voor print v4,"D1, D2",2,Diode 1N5819 (zit in de diodeset),"€ 5,00 per set *",TinyTronics,https://www.tinytronics.nl/nl/componenten/diodes/diode-set-100-stuks
+2. Voor print v4,"J7, J11",2,Schroefklem 2-polig 5.08 mm,"€ 0,75 per stuk",TinyTronics,https://www.tinytronics.nl/en/cables-and-connectors/connectors/screw-terminals/2-pin-screw-terminal-block-connector-5.08mm-distance
+2. Voor print v4,J1 + J2 of J12 + J13,2,Female header 8 pins,"€ 0,22 per stuk *",TinyTronics,https://www.tinytronics.nl/nl/kabels-en-connectoren/connectoren/pin-headers/female/8-pins-header-female
+2. Voor print v4,"C1, C2",2,"Elco 100 µF, 35 V, steek 2,5 mm, hoogstens 6,3 mm dik",niet nagekeken,,
+2. Voor print v4,C3,1,Keramische condensator 100 nF - 10 stuks,"€ 0,70 *",TinyTronics,https://www.tinytronics.nl/nl/componenten/condensatoren/knscha-keramische-condensator-100nf-50v-10-stuks
+2. Voor print v4,C4,1,"Keramische condensator 1 µF, 50 V, steek 5 mm",niet nagekeken,,
+2. Voor print v4,R1 t/m R14,1,"Weerstanden: 2 × 220 Ω, 3 × 1 kΩ, 1 × 2,2 kΩ, 2 × 4,7 kΩ, 5 × 10 kΩ, 1 × 47 kΩ (kijk of ze in de set zitten)","€ 5,50 per set *",TinyTronics,https://www.tinytronics.nl/en/components/resistors/resistors/10%CF%89-1m%CF%89-resistor-set
+2. Voor print v4,alle pinnen (62 nodig),2,Male header 40 pins,niet nagekeken,TinyTronics,https://www.tinytronics.nl/en/cables-and-connectors/connectors/pin-headers/male/40-pins-header-male
+2. Voor print v4,"JP1, JP2",2,Jumper 2.54 mm - 10 stuks,"€ 0,50 *",TinyTronics,https://www.tinytronics.nl/nl/kabels-en-connectoren/connectoren/pin-headers/female/2p-jumper-met-inkeping-10-stuks
+3. Aansluiten en kastje,zekering,2,"Glaszekering 5 × 20 mm, 5 A traag (1 reserve)",niet nagekeken,,
+3. Aansluiten en kastje,naar de versterker,1,"Kabel 2 × 1,5 mm², 2,5 m, rood en zwart",niet nagekeken,,
+3. Aansluiten en kastje,naar de versterker,1,"DC-plug 5,5 × 2,1 mm, male, met schroefklem","€ 1,00",TinyTronics,https://www.tinytronics.nl/en/cables-and-connectors/connectors/dc-jack
+3. Aansluiten en kastje,audio,1,"Kabel 3,5 mm jack naar 2 × tulp, afgeschermd, 3 m",niet nagekeken,,
+3. Aansluiten en kastje,LDR,1,Lichtsensor GL5528 (5 mm),niet nagekeken,TinyTronics,https://www.tinytronics.nl/nl/sensoren/optisch/licht-en-kleur/gl5528-ldr-lichtgevoelige-weerstand
+3. Aansluiten en kastje,"LED 1, LED 2, LED AMP",3,"Led 3 mm, liefst de laatste in een andere kleur","€ 0,10 per stuk *",TinyTronics,https://www.tinytronics.nl/en/components/leds/leds/yellow-led-3mm-diffused
+3. Aansluiten en kastje,"leds, LDR",8,Dupont-draad female,niet nagekeken,,
+3. Aansluiten en kastje,speakers,1,"Speakerkabel 2 × 0,75 mm² (tot 10 m), daarboven 2 × 1,5 mm²",niet nagekeken,,
+3. Aansluiten en kastje,speakers,4,"Lasklem 3-voudig (zoals Wago 221-413), om 2 speakers op 1 kanaal te zetten",niet nagekeken,,
+3. Aansluiten en kastje,kastje,4,"Schroef M3 × 10, verzonken kop (deksel)",niet nagekeken,,
+3. Aansluiten en kastje,kastje,4,Schroef M3 × 8 (print),niet nagekeken,,
+3. Aansluiten en kastje,kastje,2,"Tie-wrap 2,5 mm breed",niet nagekeken,,
+3. Aansluiten en kastje,PCM5102,1,"Dubbelzijdig schuimtape, stukje",niet nagekeken,,
+4. Alleen als het nodig is,audio,1,"Aardlusfilter 3,5 mm (ground loop isolator), alleen als je brom hoort","€ 14,95",DJ Stunter,https://www.djstunter.nl/av-link-ground-loop-isolator-aardlus-filter-met-3-5mm-mini-jack-aansluitingen
+4. Alleen als het nodig is,speakers,4,"Speaker 8 Ω, 20 W, vier gelijke",niet nagekeken,,
+4. Alleen als het nodig is,ESP plek A,1,"ESP32-C3 met 0,42 inch OLED, in plaats van de Super Mini",niet nagekeken,,
+4. Alleen als het nodig is,IN/UIT 1 en 2,2,"Relais- of MOSFET-module, hoog-actief, schakelt op 3,3 V, naar keuze",niet nagekeken,,
+4. Alleen als het nodig is,OLED,1,"OLED 0,96 inch (SSD1306), naar keuze",niet nagekeken,TinyTronics,https://www.tinytronics.nl/nl/displays/oled/0.96-inch-oled-display-128*64-pixels-wit-i2c
