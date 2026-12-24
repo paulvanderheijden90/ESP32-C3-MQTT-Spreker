@@ -12,7 +12,7 @@
 // LED 1 = 1 (MQTT), LED 2 = 20 (RX, ntfy). LED AMP zit op de geschakelde 12V.
 // IN/UIT 1 = 7, IN/UIT 2 = 0. OLED: SDA = 5, SCL = 6
 //
-// algemeen.h en update.h zijn gelijk in alle drie de projecten.
+// algemeen.h en bijwerken.h zijn gelijk in alle drie de projecten.
 // Bibliotheken: PubSubClient, U8g2, WebSockets (Links2004) en ArduinoJson 7.
 // Wifi en logins: geheim.h. De rest: config.h. Uitleg: docs/
 // ============================================================
