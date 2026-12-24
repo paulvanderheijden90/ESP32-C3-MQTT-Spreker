@@ -5,7 +5,7 @@
 De code van het bordje blijft 1.0.0.
 
 - `p2000-spraak.service`: het spraakprogramma start vanzelf met de Pi mee.
-- De ontvanger (Rpi-P2000-home 1.0.1) zet de uitruk en het proefalarm nu zelf op `P2000/spraak`.
+- De ontvanger (Rpi-P2000-home) zet de uitruk en het proefalarm nu zelf op `P2000/spraak`.
 
 ## 1.0.0 - 24 december 2026
 
