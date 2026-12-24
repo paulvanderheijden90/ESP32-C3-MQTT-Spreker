@@ -496,13 +496,13 @@ bool eigenOpdracht(const String& opdracht, const String& rest) {
     }
   }
   else if (opdracht == "versterker") ampVraag(constrain((int)rest.toInt(), 1, 600) * 1000UL);
-  else if (opdracht == "melding") logf("OPDRACHT", "de Pi maakt hier nu spraak van (alleen via MQTT)");
+  else if (opdracht == "melding") logf("OPDRACHT", "voorlezen doet de Pi: stuur dit via MQTT naar esp/cmd/spreker");
   else if (opdracht == "help") {
     logf("OPDRACHT", "  toon            kazerne-alarm afspelen, ook in het donker");
     logf("OPDRACHT", "  piepjes         4 piepjes van het proefalarm afspelen, ook in het donker");
     logf("OPDRACHT", "  volume <0-100>  volume, wordt onthouden");
     logf("OPDRACHT", "  versterker <s>  12V van de versterker aan, om te testen");
-    logf("OPDRACHT", "  melding <tekst> tekst voorlezen (alleen via MQTT)");
+    logf("OPDRACHT", "  melding <tekst> tekst voorlezen, stuur dit via MQTT naar esp/cmd/spreker");
   }
   else return false;
   return true;
