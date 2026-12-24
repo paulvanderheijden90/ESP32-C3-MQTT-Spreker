@@ -1,8 +1,8 @@
-# Print v4
+# Print v1.0
 
 Print voor de ESP32-C3 met alles erop: de buck-module voor 5 V, de PCM5102-audiomodule, een schakelaar voor de 12 V van de versterker, 3 leds, lichtsensor, 2 in- of uitgangen en alle vrije pinnen. 103,5 × 60 mm, 2 lagen. Alle kabels naar buiten zitten achter, de leds en LDR voor.
 
-![Aansluitschema](P2000-Spreker-print-v4-aansluitschema.png)
+![Aansluitschema](P2000-Spreker-print-v1.0-aansluitschema.png)
 
 > **Nog niet gemaakt en getest.** De print is met de computer gecontroleerd: alles is verbonden en er zijn geen kortsluitingen. De maten van de modules komen van de foto's en winkelpagina's. **Print eerst de afdruk op ware grootte en leg je eigen PCM5102 en buck erop**, vóór je bestelt. Bestel het kleinste aantal.
 
@@ -12,13 +12,13 @@ Print voor de ESP32-C3 met alles erop: de buck-module voor 5 V, de PCM5102-audio
 
 | Bestand | Waarvoor |
 | --- | --- |
-| `P2000-Spreker-print-v4.kicad_pcb` | ontwerp (KiCad), ook om te bestellen bij Aisler |
-| `P2000-Spreker-print-v4-gerber.zip` | bestellen bij bijvoorbeeld JLCPCB |
-| `P2000-Spreker-print-v4-soldeerplan.pdf` | **soldeerplan**, stap voor stap met plaatjes |
-| `P2000-Spreker-print-v4-ware-grootte.pdf` | op papier printen om te passen, vóór je bestelt |
-| `P2000-Spreker-print-v4-aansluitschema.pdf` | aansluitschema om te printen |
-| `P2000-Spreker-print-v4-onderdelen.csv` | onderdelenlijst, zie ook de [bestellijst](../BESTELLIJST.md) |
-| `P2000-Spreker-print-v4.png` | voor- en achterkant |
+| `P2000-Spreker-print-v1.0.kicad_pcb` | ontwerp (KiCad), ook om te bestellen bij Aisler |
+| `P2000-Spreker-print-v1.0-gerber.zip` | bestellen bij bijvoorbeeld JLCPCB |
+| `P2000-Spreker-print-v1.0-soldeerplan.pdf` | **soldeerplan**, stap voor stap met plaatjes |
+| `P2000-Spreker-print-v1.0-ware-grootte.pdf` | op papier printen om te passen, vóór je bestelt |
+| `P2000-Spreker-print-v1.0-aansluitschema.pdf` | aansluitschema om te printen |
+| `P2000-Spreker-print-v1.0-onderdelen.csv` | onderdelenlijst, zie ook de [bestellijst](../BESTELLIJST.md) |
+| `P2000-Spreker-print-v1.0.png` | voor- en achterkant |
 
 ## Print bestellen
 
@@ -56,9 +56,29 @@ Er past er maar **één**. Zet hem met de USB naar de rand en vergelijk vóór h
 | `IN/UIT 2` | 5V, GND, pin 0 en 3,3V |
 | `JP1` | 5 V naar de ESP. Eraf voordat je USB insteekt |
 | `JP2` | 5 V van de buck naar de rest van de print |
+| `SCHERM` | extern scherm, zie [Extern scherm](#extern-scherm) |
 | `EXTRA PINNEN` | zie hieronder |
 
 Neem voor modules op de 5V-pinnen samen niet meer dan ongeveer 1 A, en 0,1 A uit de 3,3V-pinnen.
+
+## Extern scherm
+
+Een scherm van 1,3 inch (SH1106) of 0,96 inch (SSD1306) met 4 pinnen (I²C) past op `SCHERM`: met een kabel of direct op de print. Het gebruikt pin 5 en 6, dezelfde als het schermpje van de C3. Je offert dus geen pinnen op. Het bordje ziet zelf welk scherm erop zit. Zitten ze er allebei, dan werken ze allebei.
+
+**`SCHERM` heeft 2 rijen. Soldeer er maar 1:** kijk wat er op jouw scherm staat.
+
+| Op je scherm | Rij |
+| --- | --- |
+| `GND VCC SCL SDA` | boven |
+| `VCC GND SCL SDA` | onder |
+
+> **Verkeerde rij = plus en min omgedraaid.** Dan gaat het scherm stuk.
+
+- **Direct erop:** soldeer een female header van 4 pinnen. Het scherm steekt ongeveer 2 cm buiten de onderrand van de print. Zet het op hoogte vast, zodat het geen soldeerpunten raakt.
+- **Met kabel:** soldeer 4 male pinnen en verbind elke pin met dezelfde naam op het scherm. Houd de kabel kort, hoogstens ongeveer 20 cm.
+- **Zelf bedraden, bijvoorbeeld op `EXTRA PINNEN`:** `SCL` van het scherm op pin **5** en `SDA` op pin **6**. Dat is gekruist ten opzichte van het schermpje van de C3, en daardoor storen ze elkaar niet.
+- 0,96 inch? Zet `SCHERM_EXTERN` op `2` in `config.h`.
+- De kastjes hebben geen venster voor een extern scherm.
 
 ## Extra pinnen
 
@@ -68,7 +88,7 @@ Elk met 3,3 V, GND en 5 V eronder. **Nooit 5 V op de IO-rij.** Sluit niet twee d
 | --- | --- |
 | 8, 9 | vrij, maar opstartpinnen: niet laag tijdens het opstarten. 8 is ook de blauwe led, 9 de BOOT-knop |
 | 2 | schakelt de versterker. Niet voor iets anders gebruiken |
-| 5, 6 | vrij als je geen OLED gebruikt (SDA en SCL) |
+| 5, 6 | vrij als je geen scherm gebruikt |
 | 7, 0 | ook van IN/UIT 1 en 2 |
 | 20 | ook van LED 2 |
 

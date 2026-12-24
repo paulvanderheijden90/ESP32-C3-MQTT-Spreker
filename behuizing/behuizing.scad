@@ -1,5 +1,5 @@
 // =====================================================================
-//  Kastje voor de P2000-spreker: print v4 (103,5 x 60 mm) met ESP, PCM5102 en buck
+//  Kastje voor de P2000-spreker: print v1.0 (103,5 x 60 mm) met ESP, PCM5102 en buck
 //  De versterker (AK170) heeft een eigen behuizing en staat bij de speakers.
 //  Printen: PETG, zonder support. Bak met de bodem op het bed, deksel op zijn kop.
 //  x = van links naar rechts, y = van voor naar achter.

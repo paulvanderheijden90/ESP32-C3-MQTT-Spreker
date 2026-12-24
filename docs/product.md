@@ -22,7 +22,7 @@ P2000/spraak ──> pi/p2000_spraak.py ──> MQTT en ntfy ──> ESP32-C3 �
 
 ## Aansluiten
 
-![Aansluitschema](../print/P2000-Spreker-print-v4-aansluitschema.png)
+![Aansluitschema](../print/P2000-Spreker-print-v1.0-aansluitschema.png)
 
 | Van | Naar | Pin van de ESP32-C3 |
 | --- | --- | --- |
@@ -32,7 +32,8 @@ P2000/spraak ──> pi/p2000_spraak.py ──> MQTT en ntfy ──> ESP32-C3 �
 | IN/UIT 1 / IN/UIT 2 | ESP, 3,3V | GPIO 7 / 0 |
 | LED 1 / LED 2, via 220 Ω | ESP | GPIO 1 / 20 (`RX`) |
 | LDR | tussen 3V3 en GPIO 3, met 10 kΩ van GPIO 3 naar GND | GPIO 3 |
-| OLED, naar keuze | ESP | GPIO 5 (SDA), 6 (SCL) |
+| Schermpje van de C3 | zit op het bordje | GPIO 5 (SDA), 6 (SCL) |
+| Extern scherm, naar keuze | ESP, gekruist | GPIO 5 (**SCL**), 6 (**SDA**) |
 
 | Buiten de print | Naar |
 | --- | --- |
@@ -44,7 +45,7 @@ P2000/spraak ──> pi/p2000_spraak.py ──> MQTT en ntfy ──> ESP32-C3 �
 
 **Let op**
 
-- **Zet eerst de buck-module op 5,0 V**, met JP1 en JP2 eraf en zonder ESP. Zie het [soldeerplan](../print/P2000-Spreker-print-v4-soldeerplan.pdf).
+- **Zet eerst de buck-module op 5,0 V**, met JP1 en JP2 eraf en zonder ESP. Zie het [soldeerplan](../print/P2000-Spreker-print-v1.0-soldeerplan.pdf).
 - Haal jumper JP1 eraf voordat je USB insteekt.
 - Meet plus en min van de versterkerplug na voordat je hem insteekt.
 - Per kanaal precies 2 speakers van 8 Ω (samen 4 Ω). Verbind de min van een speaker nooit met GND, en links nooit met rechts.
@@ -58,7 +59,6 @@ Deel PRODUCT in `config.h`:
 
 | Instelling | Standaard | Wat |
 | --- | --- | --- |
-| `SCHERM` | `1` | `0` geen, `1` op de C3, `2` los 0,96", `3` los 1,3" |
 | `VOLUME` | `40` | 0 tot en met 100, begin laag |
 | `TOON_AAN` | `1` | alarm of piepjes vooraf |
 | `HERHALEN` | `2` | zo vaak wordt de tekst voorgelezen |
@@ -105,4 +105,6 @@ Alle sprekers krijgen hetzelfde geluid van `esp/cmd/spreker/audio`, welke naam j
 | Begin van het alarm mist | `VERSTERKER_START_MS` hoger |
 | Brom | aardlusfilter tussen PCM5102 en audiokabel |
 | `flashgeheugen werkt niet` | `partitions.csv` moet in de map staan |
+| Extern scherm blijft zwart | klopt de rij op de print? Bij zelf bedraden: `SCL` op pin 5, `SDA` op pin 6. Het logboek zegt bij het starten `extern scherm gevonden` |
+| Extern scherm: sneeuw of een rare rand | zet `SCHERM_EXTERN` op `2` (0,96 inch) of `3` (1,3 inch) |
 | Er komt niets binnen | draait `p2000_spraak.py`? Als service: `systemctl is-active p2000-spraak`. Kijk in `spraak_log.txt` op de Pi |

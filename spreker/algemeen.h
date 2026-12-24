@@ -6,7 +6,7 @@
 // ALGEMEEN_VERSIE en kopieer ze naar alle drie.
 //
 // Hierin: instellingen, logboek, klok, wifi, ontvangst via MQTT en ntfy, opdrachten, lichtsensor,
-// LED 1, LED 2 en interne led, IN/UIT 1 en 2, en de bewaking die het bordje herstart als het
+// LED 1, LED 2 en interne led, IN/UIT 1 en 2, de schermen, en de bewaking die het bordje herstart als het
 // vastloopt. Uitleg: docs/verbinding.md
 //
 // De sketch zet eerst zijn eigen waarden en haalt dan dit bestand op:
@@ -24,6 +24,10 @@
 #include <PubSubClient.h>
 #include <ArduinoJson.h>
 #include <Preferences.h>
+#include <Wire.h>
+#include <U8g2lib.h>
+#include <esp_rom_gpio.h>
+#include <soc/gpio_sig_map.h>
 #include <stdarg.h>
 #include <esp_system.h>
 #include <esp_sntp.h>
@@ -71,6 +75,12 @@
 #define NTFY_TOPIC    ""
 #endif
 #include "config.h"
+#ifndef SCHERM                 // een oudere config.h
+#define SCHERM 1
+#endif
+#ifndef SCHERM_EXTERN
+#define SCHERM_EXTERN 3
+#endif
 
 struct Instelling {
   static inline Instelling* eerste = nullptr;
@@ -106,6 +116,8 @@ GETAL(lichtsensor, LICHTSENSOR, 0, 1)
 GETAL(ldrLicht,    LDR_LICHT,   0, 4095)
 GETAL(ldrDonker,   LDR_DONKER,  0, 4095)
 GETAL(donkerSec,   DONKER_SEC,  1, 3600)
+GETAL(scherm,       SCHERM,        0, 3)
+GETAL(schermExtern, SCHERM_EXTERN, 0, 3)
 static_assert(LDR_DONKER < LDR_LICHT, "LDR_DONKER in config.h moet lager zijn dan LDR_LICHT");
 #if HEEFT_INUIT
 GETAL(inUit1, INUIT_1, 0, 3)   // 0 = uitgang met opdracht, 1 = bij elke melding, 2 = eigen keuze van het project, 3 = ingang
@@ -513,6 +525,79 @@ void watchdogStart() {
 }
 
 #include "bijwerken.h"
+
+// ---------- Schermen ----------
+// Beide schermen zitten op pin 5 en 6 en hebben hetzelfde adres. Toch werken ze los van elkaar: op de
+// print is het externe scherm gekruist aangesloten, SCL op pin 5 en SDA op pin 6. Een scherm met
+// gekruiste draden ziet nooit zijn eigen adres en doet niets. schermKies() ruilt SDA en SCL om.
+struct Scherm { U8G2* u; bool groot, kruis; int x, breed; };   // groot = 128 x 64, x en breed: lopende tekst
+Scherm schermen[2];
+int nSchermen = 0;
+
+void schermKruis(bool kruis) {                   // alleen tussen twee berichten, dan zijn beide lijnen hoog
+  static bool nu = false;                        // zoals Wire.begin() ze zet
+  if (nu == kruis) return;
+  nu = kruis;
+  int sda = kruis ? PIN_SCL : PIN_SDA, scl = kruis ? PIN_SDA : PIN_SCL;
+  esp_rom_gpio_connect_out_signal(sda, I2CEXT0_SDA_OUT_IDX, false, false);
+  esp_rom_gpio_connect_out_signal(scl, I2CEXT0_SCL_OUT_IDX, false, false);
+  esp_rom_gpio_connect_in_signal(sda, I2CEXT0_SDA_IN_IDX, false);
+  esp_rom_gpio_connect_in_signal(scl, I2CEXT0_SCL_IN_IDX, false);
+}
+
+U8G2* schermKies(int i) {                        // vanaf nu gaat alles naar scherm i
+  schermKruis(schermen[i].kruis);
+  return schermen[i].u;
+}
+
+// Een scherm dat bij een herstart midden in een bericht zat, kan een lijn laag houden: klok het los.
+void schermLos(int sda, int scl) {
+  for (int p : { sda, scl }) { pinMode(p, OUTPUT_OPEN_DRAIN | PULLUP); digitalWrite(p, HIGH); }
+  delayMicroseconds(50);
+  for (int i = 0; i < 9 && digitalRead(sda) == LOW; i++) {
+    digitalWrite(scl, LOW);
+    delayMicroseconds(10);
+    digitalWrite(scl, HIGH);
+    delayMicroseconds(10);
+  }
+}
+
+void schermZoek(int soort, bool kruis) {         // 1 = 0,42" van de C3, 2 = 0,96" (SSD1306), 3 = 1,3" (SH1106)
+  if (!soort) return;
+  schermKruis(kruis);
+  int adres = 0;
+  for (int a : { 0x3C, 0x3D }) {
+    if (adres) break;
+    Wire.beginTransmission(a);
+    if (Wire.endTransmission() == 0) adres = a;
+  }
+  if (!adres) return;
+  Scherm& s = schermen[nSchermen++];
+  if (soort == 1) s.u = new U8G2_SSD1306_72X40_ER_F_HW_I2C(U8G2_R0, U8X8_PIN_NONE, PIN_SCL, PIN_SDA);
+  else if (soort == 2) s.u = new U8G2_SSD1306_128X64_NONAME_F_HW_I2C(U8G2_R0, U8X8_PIN_NONE, PIN_SCL, PIN_SDA);
+  else s.u = new U8G2_SH1106_128X64_NONAME_F_HW_I2C(U8G2_R0, U8X8_PIN_NONE, PIN_SCL, PIN_SDA);
+  s.groot = soort > 1;
+  s.kruis = kruis;
+  s.x = s.breed = 0;
+  s.u->setI2CAddress(adres << 1);
+  s.u->begin();                                  // Wire loopt al, dit verandert de pinnen niet
+  s.u->setContrast(255);
+  logf("START", "%s gevonden: %s", kruis ? "extern scherm" : "scherm",
+       soort == 1 ? "0,42 inch van de C3" : soort == 2 ? "0,96 inch (SSD1306)" : "1,3 inch (SH1106)");
+}
+
+void schermenStart() {
+  schermLos(PIN_SDA, PIN_SCL);
+  schermLos(PIN_SCL, PIN_SDA);
+  Wire.begin(PIN_SDA, PIN_SCL);
+  Wire.setTimeOut(50);
+  schermZoek(scherm, false);
+  schermZoek(schermExtern, true);
+  if (!nSchermen) logf("START", scherm || schermExtern ? "geen OLED gevonden, de rest werkt gewoon door" : "zonder OLED");
+}
+
+// Rechtsboven op het scherm. Een vraagteken: nieuwe versie op proef, zet hem nog niet uit.
+const char* versieTekst() { return updateOpProef ? VERSIE "?" : VERSIE; }
 
 // ---------- Lichtsensor ----------
 int ldrLees() {

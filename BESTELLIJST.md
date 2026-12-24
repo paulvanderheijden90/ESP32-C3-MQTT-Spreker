@@ -16,11 +16,11 @@ Prijzen gezien in december 2026, zonder verzendkosten. Voorraad en prijs kunnen 
 
 Samen € 30,60, zonder de PCM5102 en de buck.
 
-## 2. Voor print v4
+## 2. Voor print v1.0
 
 | ✓ | Plek | Aantal | Onderdeel | Prijs | Link |
 | --- | --- | --- | --- | --- | --- |
-| ☐ | print | 1 | Print v4, 103,5 × 60 mm (zie print/README.md) | niet nagekeken | Aisler of JLCPCB |
+| ☐ | print | 1 | Print v1.0, 103,5 × 60 mm (zie print/README.md) | niet nagekeken | Aisler of JLCPCB |
 | ☐ | Q3 | 1 | P-MOSFET IRF4905, TO-220 (schakelt de versterker) | € 1,50 | [TinyTronics](<https://www.tinytronics.nl/en/components/mosfets-fets/irf4905pbf-p-channel-mosfet-55v-74a>) |
 | ☐ | Q1 | 1 | Transistor BC557 (PNP), TO-92 | niet nagekeken |  |
 | ☐ | Q2 | 1 | Transistor SS8050 (NPN), TO-92 | niet nagekeken |  |
@@ -61,7 +61,9 @@ Samen € 30,60, zonder de PCM5102 en de buck.
 | ☐ | speakers | 4 | Speaker 8 Ω, 20 W, vier gelijke | niet nagekeken |  |
 | ☐ | ESP plek A | 1 | ESP32-C3 met 0,42 inch OLED, in plaats van de Super Mini | niet nagekeken |  |
 | ☐ | IN/UIT 1 en 2 | 2 | Relais- of MOSFET-module, hoog-actief, schakelt op 3,3 V, naar keuze | niet nagekeken |  |
-| ☐ | OLED | 1 | OLED 0,96 inch (SSD1306), naar keuze | niet nagekeken | [TinyTronics](<https://www.tinytronics.nl/nl/displays/oled/0.96-inch-oled-display-128*64-pixels-wit-i2c>) |
+| ☐ | SCHERM | 1 | Female header 4 pins (of een langere op maat knippen), als je scherm direct op de print komt | niet nagekeken |  |
+| ☐ | SCHERM | 1 | OLED 1,3 inch (SH1106, I²C, 4 pinnen), naar keuze | niet nagekeken |  |
+| ☐ | SCHERM | 1 | of: OLED 0,96 inch (SSD1306), zet dan `SCHERM_EXTERN` op 2 | niet nagekeken | [TinyTronics](<https://www.tinytronics.nl/nl/displays/oled/0.96-inch-oled-display-128*64-pixels-wit-i2c>) |
 
 De weerstandset, diodeset, elco's, condensatoren en jumpers heb je misschien al over van je andere printen.
 
