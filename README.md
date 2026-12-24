@@ -57,7 +57,7 @@ Vervang `raspberrypi.local` door het adres van je Pi.
    sudo systemctl enable --now p2000-spraak
    ```
 
-De [ontvanger](https://github.com/paulvanderheijden90/Rpi-P2000-home) moet versie 1.0.1 of hoger zijn: die zet de uitruk en het proefalarm op `P2000/spraak`.
+De [ontvanger](https://github.com/paulvanderheijden90/Rpi-P2000-home) moet de nieuwste van GitHub zijn: die zet de uitruk en het proefalarm op `P2000/spraak`.
 
 ### Op de ESP32-C3
 
