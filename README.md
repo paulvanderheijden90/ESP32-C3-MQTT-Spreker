@@ -13,6 +13,7 @@ Leest P2000-meldingen voor over 4 speakers, alleen als het licht aan is. De Pi m
 | Wat | Waar |
 | --- | --- |
 | Verbinding: wifi, MQTT, ntfy, leds en storingen | [docs/verbinding.md](docs/verbinding.md) |
+| Berichten: voorbeelden van alles wat je kunt sturen | [docs/berichten.md](docs/berichten.md) |
 | Product: aansluiten, instellen en opdrachten | [docs/product.md](docs/product.md) |
 | Print v1.0: solderen en bestellen | [print/](print/README.md) |
 | 3D-geprint kastje | [behuizing/](behuizing/README.md) |
@@ -41,11 +42,11 @@ Vervang `raspberrypi.local` door het adres van je Pi.
    scp p2000_spraak.py config_voorbeeld.py p2000-spraak.service pi@raspberrypi.local:/home/pi/spreker/
    ```
 
-3. Op de Pi. `config.py` hoeft alleen de eerste keer:
+3. Op de Pi, alleen de eerste keer. Vul `NTFY_URL` in, met dezelfde naam als `NTFY_TOPIC` van de spreker. Laat je hem leeg, dan komt het geluid alleen via MQTT:
 
    ```bash
    cd /home/pi/spreker
-   cp -n config_voorbeeld.py config.py
+   cp -n config_voorbeeld.py config.py && nano config.py
    venv/bin/python p2000_spraak.py
    ```
 
@@ -71,6 +72,14 @@ De [ontvanger](https://github.com/paulvanderheijden90/Rpi-P2000-home) zet elke m
 
 **Bijwerken** gaat vanzelf: bij elke start en als de wifi terugkomt haalt het bordje een nieuwe versie van GitHub. Zie [verbinding.md](docs/verbinding.md#bijwerken). Alleen de eerste keer moet via USB.
 
+## Testen
+
+Op de Pi. Alle sprekers lezen dit voor, Homey en Telegram merken er niets van:
+
+```bash
+mosquitto_pub -t esp/cmd/spreker -m "melding P 1 Brand woning Grote Kerkstraat Steenbergen NB 201634 201681"
+```
+
 ## Nieuwe versie uitbrengen
 
 1. Verander de code en probeer hem via USB op één bordje.
@@ -79,9 +88,3 @@ De [ontvanger](https://github.com/paulvanderheijden90/Rpi-P2000-home) zet elke m
 4. Herstart de bordjes, of stuur de opdracht `update`.
 
 > Een extra naast de pieper, geen vervanging. Zonder stroom of internet komt er niets binnen.
-
-**Testen**, vanaf de Pi:
-
-```bash
-mosquitto_pub -t esp/cmd/spreker -m "melding P 1 Brand woning Grote Kerkstraat Steenbergen NB 201634 201681"
-```

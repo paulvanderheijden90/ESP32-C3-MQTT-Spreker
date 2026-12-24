@@ -5,14 +5,21 @@ Dit deel is in alle P2000-projecten op een ESP32-C3 precies gelijk: [Lichtkrant 
 ## Hoe het werkt
 
 ```
-                      ┌─> MQTT (EMQX Cloud) ─┐
-Raspberry Pi thuis ───┤                      ├──> bordje
-                      └─> ntfy ──────────────┘
+                                   ┌─> MQTT (EMQX Cloud) ─┐
+Pi: ontvanger ─────────────────────┤                      ├──> lichtkrant
+                                   └─> ntfy, kanaal 1 ────┘
+
+                                   ┌─> MQTT (EMQX Cloud) ─┐
+Pi: ontvanger ─> spraakprogramma ──┤                      ├──> spreker
+                                   └─> ntfy, kanaal 2 ────┘
 ```
 
-Elke melding komt via twee wegen. De eerste die binnen is telt, de tweede wordt overgeslagen. Valt één weg uit, dan werkt de andere door.
+- Elke melding komt via twee wegen. De eerste die binnen is telt, de tweede wordt overgeslagen. Valt één weg uit, dan werkt de andere door.
+- Een lichtkrant krijgt de tekst en een lijstje woorden (`doe`) met wat hij moet doen. De spreker krijgt kant-en-klaar geluid.
+- De testoproep van elke 5 minuten komt via ntfy maar 1 keer per uur.
+- Staat thuis de hele Pi uit, dan ziet het bordje dat niet: hij blijft `online` denken. De tijd achter `MQTT` op het schermpje van een lichtkrant loopt dan achter.
 
-De Pi-kant, de logins en de namen per plek staan bij [Rpi-P2000-home](https://github.com/paulvanderheijden90/Rpi-P2000-home/blob/main/docs/verbinding.md).
+De Pi-kant, de logins en de namen per plek staan bij [Rpi-P2000-home](https://github.com/paulvanderheijden90/Rpi-P2000-home/blob/main/docs/verbinding.md) (privé).
 
 ## Instellen
 
@@ -31,7 +38,7 @@ Bij een upload via USB bewaart het bordje alles uit die twee bestanden. Een upda
 | `MQTT_USER`, `MQTT_PASS` | **zelf invullen** | EMQX-login, let op hoofdletters |
 | `MQTT_LOG` | `1` | logboek ook via MQTT |
 | `NTFY_AAN` | `1` | `0` = alleen MQTT |
-| `NTFY_TOPIC` | **zelf invullen** | moet gelijk zijn aan `NTFY_URL` op de Pi. Houd hem geheim |
+| `NTFY_TOPIC` | **zelf invullen** | lichtkrant: gelijk aan `NTFY_URL` van de ontvanger. Spreker: gelijk aan `NTFY_URL` van het spraakprogramma, een ander kanaal. Houd ze geheim |
 | `UPDATE_AAN` | `1` | `0` = nooit zelf bijwerken |
 | `MAX_OUD_SEC` | `300` (Spreker `120`) | een melding die later binnenkomt wordt overgeslagen |
 | `LICHTSENSOR` | `1` | `0` = altijd aan, ook in het donker |
@@ -67,34 +74,16 @@ Bij elke start, en als de wifi terugkomt, kijkt het bordje eerst op GitHub (bran
 
 Een bordje dat maanden aan staat kijkt dus niet vanzelf. Stuur dan `update`.
 
-## MQTT-kanalen
+## Berichten en opdrachten
 
-| Kanaal | Richting | Inhoud |
-| --- | --- | --- |
-| `esp/cmd/<APPARAAT>` | naar het bordje | opdrachten |
-| `esp/status/<APPARAAT>` | van het bordje | `online` of `offline`, het logboek en antwoorden |
-| `esp/status/<APPARAAT>/in1`, `in2` | van het bordje | stand van een ingang, `aan` of `uit` |
-
-## Opdrachten
-
-Typ ze in de seriële monitor (115200 baud, regeleinde *Newline*) of stuur ze via MQTT. Op de Pi:
+Alle kanalen, voorbeelden van elk bericht en alle opdrachten staan in [berichten.md](berichten.md). In het kort, op de Pi:
 
 ```bash
 mosquitto_sub -t esp/status/esp_lichtkrant_kazerne              # venster 1: meelezen
 mosquitto_pub -t esp/cmd/esp_lichtkrant_kazerne -m "status"     # venster 2: opdracht sturen
 ```
 
-Vul in plaats van `esp_lichtkrant_kazerne` de naam van jouw bordje in. Gebruik nooit `-r`: dan blijft de opdracht op de broker staan.
-
-| Opdracht | Wat |
-| --- | --- |
-| `help` | alle opdrachten, ook die van het product |
-| `status` | verbindingen, geheugen, licht en tellers |
-| `info` | versies, chip en instellingen |
-| `ldr` | lichtsensor nu meten |
-| `update` | nu kijken of er een nieuwe versie is |
-| `uit1 10`, `uit2 10` | uitgang 10 seconden aan, `0` = uit (niet bij Lichtkrant Klein) |
-| `herstart` | opnieuw opstarten |
+Vul de naam van jouw bordje in (`APPARAAT`). In de seriële monitor werken dezelfde opdrachten: 115200 baud, regeleinde *Newline*.
 
 ## Wat hij zelf oplost
 
@@ -121,10 +110,13 @@ De reden van de laatste start staat bij `info`.
 | MQTT: code 4 of 5 | `MQTT_USER` of `MQTT_PASS` klopt niet |
 | MQTT: code -2 | broker niet bereikbaar: laat de wifi poort 8883 toe? |
 | `melding is te oud` | de melding kwam te laat binnen, of de klok op de Pi loopt fout |
+| lichtkrant toont geen start of storing van de Pi | oude code op het bordje: 1 keer uploaden via USB |
 | twee bordjes reageren tegelijk | ze hebben dezelfde `APPARAAT` |
 
 ## Code veranderen
 
 `algemeen.h`, `bijwerken.h` en `mqtt_ca.h` moeten in alle drie de projecten gelijk blijven, `lichtkrant.h` bij Klein en Groot. Verander je iets, verhoog dan `ALGEMEEN_VERSIE`, kopieer het bestand naar alle drie en verhoog ook daar `VERSIE`. Pas dan halen de bordjes het op.
+
+Blijft `VERSIE` gelijk, dan komt nieuwe code alleen via USB op een bordje. Ook als er op GitHub iets veranderd is.
 
 Bekende beperking: bij ntfy controleert het bordje het certificaat van de server niet, bij MQTT en updates wel.

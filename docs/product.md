@@ -1,6 +1,6 @@
 # Spreker 1.0.0
 
-Alles wat alleen bij dit product hoort. Wifi, MQTT, ntfy en leds staan in [verbinding.md](verbinding.md).
+Alles wat alleen bij dit product hoort. Wifi, MQTT, ntfy en leds staan in [verbinding.md](verbinding.md), voorbeelden van alle berichten in [berichten.md](berichten.md).
 
 ## Wat doet hij
 
@@ -13,7 +13,7 @@ P2000/melding ──> pi/p2000_spraak.py ──> MQTT en ntfy ──> ESP32-C3 �
 | uitruk Steenbergen | kazerne-alarm, dan 2 keer de tekst | aan |
 | regionaal proefalarm | 4 piepjes, dan 2 keer een vaste zin | **uit** |
 
-- Alle meldingen staan op `P2000/melding`. Een uitruk van Steenbergen en het regionale proefalarm leest hij voor, de rest niet.
+- Alle meldingen staan op `P2000/melding`. Een uitruk van Steenbergen (`brwstb`) en het regionale proefalarm (`proef`) leest hij voor, de rest niet. Ook een melding met alleen `homealarm` niet.
 - Zelf iets laten voorlezen: stuur `melding <tekst>` naar `esp/cmd/spreker`.
 - Het geluid komt via MQTT. Is dat niet compleet, dan haalt hij het na ongeveer 2,5 seconden bij ntfy op.
 - De 12 V van de versterker gaat aan zodra er een melding binnenkomt en 5 seconden na het spreken weer uit.
@@ -84,7 +84,7 @@ ntfy.sh is gratis tot een aantal berichten per dag. De meldingen van de Pi telle
 
 ## Opdrachten
 
-Naast die in [verbinding.md](verbinding.md):
+Naast die voor [alle bordjes](berichten.md#alle-bordjes):
 
 | Opdracht | Wat |
 | --- | --- |
