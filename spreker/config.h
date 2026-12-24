@@ -19,13 +19,14 @@
 #define LDR_DONKER    500    // daaronder is het donker (lager dan LDR_LICHT)
 #define DONKER_SEC    30     // zo lang donker voordat hij uitgaat
 
+// ---------- Schermen ----------
+// Beide op pin 5 en 6 en ze werken tegelijk. Zit er geen, dan merkt hij dat zelf.
+#define SCHERM        1      // SDA op 5, SCL op 6: 0 = geen, 1 = schermpje van de C3 (0,42 inch), 2 = 0,96 inch (SSD1306), 3 = 1,3 inch (SH1106)
+#define SCHERM_EXTERN 3      // gekruist, SCL op 5, SDA op 6: 0 = geen, 2 = 0,96 inch (SSD1306), 3 = 1,3 inch (SH1106)
+
 // ============================================================
 // PRODUCT - alleen voor dit project, zie docs/product.md
 // ============================================================
-
-// ---------- Scherm ----------
-// 0 = geen, 1 = intern scherm van de C3 (0,42 inch), 2 = extern 0,96 inch (SSD1306), 3 = extern 1,3 inch (SH1106)
-#define SCHERM    1
 
 // ---------- Geluid ----------
 #define VOLUME         40     // 0 tot en met 100. Begin laag! Ook met de opdracht "volume 40"

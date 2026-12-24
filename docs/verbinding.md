@@ -37,6 +37,8 @@ Bij een upload via USB bewaart het bordje alles uit die twee bestanden. Een upda
 | `LICHTSENSOR` | `1` | `0` = altijd aan, ook in het donker |
 | `LDR_LICHT`, `LDR_DONKER` | `800`, `500` | grens licht en donker, meten met opdracht `ldr` |
 | `DONKER_SEC` | `30` | zo lang donker voordat hij uitgaat |
+| `SCHERM` | `1` | scherm op SDA 5 en SCL 6: `0` geen, `1` schermpje van de C3, `2` 0,96 inch (SSD1306), `3` 1,3 inch (SH1106) |
+| `SCHERM_EXTERN` | `3` | extern scherm, gekruist op SCL 5 en SDA 6: `0` geen, `2` 0,96 inch, `3` 1,3 inch. Zit er geen, dan maakt dat niet uit |
 
 ## Leds
 
@@ -58,6 +60,7 @@ Bij elke start, en als de wifi terugkomt, kijkt het bordje eerst op GitHub (bran
 - Wel iets nieuws: ophalen duurt ongeveer een minuut, daarna herstart hij. **Meldingen in die tijd mist hij.**
 - Tijdens het ophalen knipperen LED 1 en LED 2 om en om. Op het OLED en de lichtkrant staat hoe ver hij is. Bij Lichtkrant Groot komt dat om de 10% even in beeld: tussendoor is hij donker, anders blijft er een kolom branden.
 - Loopt er nog een melding, dan wacht hij 5 minuten.
+- **Haal na een update de stroom er niet meteen af.** Achter de versie op het scherm staat dan een `?`: hij is nog op proef. Valt de stroom in die tijd weg, dan komt de vorige versie terug. Na ongeveer een halve minuut met verbinding is hij definitief.
 - De nieuwe versie moet binnen 10 minuten verbinding hebben. Lukt dat niet of loopt hij vast, dan start de vorige weer. Na 2 mislukte pogingen slaat hij die versie over.
 - Valt de wifi steeds weg, dan kijkt hij hoogstens elke 10 minuten.
 - Nu meteen: opdracht `update`. De uitslag staat bij `status`.

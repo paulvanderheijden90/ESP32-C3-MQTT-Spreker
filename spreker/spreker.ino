@@ -10,7 +10,7 @@
 // PCM5102: BCK = 4, LCK = 21 (TX), DIN = 10, SCK aan GND, VIN aan 5V
 // Versterker: GPIO 2, laag = 12V aan. LDR: 3V3 - LDR - GPIO 3 - 10k - GND
 // LED 1 = 1 (MQTT), LED 2 = 20 (RX, ntfy). LED AMP zit op de geschakelde 12V.
-// IN/UIT 1 = 7, IN/UIT 2 = 0. OLED: SDA = 5, SCL = 6
+// IN/UIT 1 = 7, IN/UIT 2 = 0. Scherm: SDA = 5, SCL = 6. Extern scherm gekruist: SCL = 5, SDA = 6
 //
 // algemeen.h en bijwerken.h zijn gelijk in alle drie de projecten.
 // Bibliotheken: PubSubClient, U8g2, WebSockets (Links2004) en ArduinoJson 7.
@@ -23,8 +23,6 @@
 
 #include <LittleFS.h>
 #include <HTTPClient.h>
-#include <Wire.h>
-#include <U8g2lib.h>
 #include <driver/i2s_std.h>
 #include <esp_rom_crc.h>
 #include <math.h>
@@ -34,7 +32,6 @@
 #define NTFY_SINDS  "?since=1m"  // na het ophalen van geluid: ook wat intussen binnenkwam
 #include "algemeen.h"
 
-GETAL(scherm,     SCHERM,              0, 3)
 GETAL(volume,     VOLUME,              0, 100)
 GETAL(toonAan,    TOON_AAN,            0, 1)
 GETAL(herhalen,   HERHALEN,            1, 5)
@@ -72,7 +69,6 @@ i2s_chan_handle_t i2s = nullptr;
 volatile bool fsOk = false;
 volatile uint32_t nGespeeld = 0, nMislukt = 0;
 
-U8G2* oled = nullptr;                           // nullptr = geen scherm
 volatile bool spreekt = false;
 
 // ---------- Versterker ----------
@@ -480,13 +476,12 @@ bool eigenBezig() { return spreekt || inPlek >= 0 || uxQueueMessagesWaiting(spee
 void eigenLicht() { logf("LICHT", licht ? "geluid aan" : "geluid uit"); }
 
 void eigenStatus() {
-  logf("MONITOR", "versterker %s, volume %d, OLED %s", ampAan ? "aan" : "uit", volume,
-       oled ? "ok" : scherm ? "niet gevonden" : "geen");
+  logf("MONITOR", "versterker %s, volume %d, schermen %d", ampAan ? "aan" : "uit", volume, nSchermen);
   logf("MONITOR", "%lu voorgelezen, %lu mislukt", (unsigned long)nGespeeld, (unsigned long)nMislukt);
 }
 
 void eigenInfo() {
-  logf("INFO", "SCHERM=%d, VERSTERKER=%d, TOON_AAN=%d, HERHALEN=%d", scherm, ampSchakel, toonAan, herhalen);
+  logf("INFO", "SCHERM=%d, SCHERM_EXTERN=%d, VERSTERKER=%d, TOON_AAN=%d, HERHALEN=%d", scherm, schermExtern, ampSchakel, toonAan, herhalen);
 }
 
 bool eigenOpdracht(const String& opdracht, const String& rest) {
@@ -514,28 +509,12 @@ bool eigenOpdracht(const String& opdracht, const String& rest) {
 }
 
 // ---------- OLED: 4 regels ----------
-void oledStart() {
-  Wire.begin(PIN_SDA, PIN_SCL);
-  if (scherm) for (int adres : { 0x3C, 0x3D }) { // sommige schermen staan op 0x3D
-    Wire.beginTransmission(adres);
-    if (Wire.endTransmission() != 0) continue;
-    if (scherm == 1) oled = new U8G2_SSD1306_72X40_ER_F_HW_I2C(U8G2_R0, U8X8_PIN_NONE, PIN_SCL, PIN_SDA);
-    else if (scherm == 2) oled = new U8G2_SSD1306_128X64_NONAME_F_HW_I2C(U8G2_R0, U8X8_PIN_NONE, PIN_SCL, PIN_SDA);
-    else oled = new U8G2_SH1106_128X64_NONAME_F_HW_I2C(U8G2_R0, U8X8_PIN_NONE, PIN_SCL, PIN_SDA);
-    oled->setI2CAddress(adres << 1);
-    oled->begin();
-    oled->setFont(u8g2_font_6x10_tf);
-    break;
-  }
-  logf("START", oled ? "OLED gevonden" : scherm ? "geen OLED gevonden, hij werkt gewoon door" : "zonder OLED");
-}
-
 void oledTonen() {
   static uint32_t vorige = 0;
-  if (!oled || millis() - vorige < 500) return;
+  if (!nSchermen || millis() - vorige < 500) return;
   vorige = millis();
   String regel[4] = {
-    licht || millis() % 4000 >= 2000 ? "v" VERSIE : "nacht",
+    licht || millis() % 4000 >= 2000 ? "v" + String(versieTekst()) : String("nacht"),
     WiFi.status() != WL_CONNECTED ? "wifi weg" : mqttOk ? "MQTT ok" : updateBezig ? "update?" : "MQTT weg",
     !ntfyAan ? "ntfy uit" : ntfyOk ? "ntfy ok" : "ntfy weg",
     spreekt ? String("SPREEKT") : "volume " + String(volume)
@@ -545,10 +524,14 @@ void oledTonen() {
     regel[2] = "v" + String(updateNieuw);
     regel[3] = String(updateProcent) + "%";
   }
-  int h = oled->getDisplayHeight() / 4;
-  oled->clearBuffer();
-  for (int i = 0; i < 4; i++) oled->drawStr(0, (i + 1) * h - 1, regel[i].c_str());
-  oled->sendBuffer();
+  for (int s = 0; s < nSchermen; s++) {
+    U8G2* oled = schermKies(s);
+    int h = oled->getDisplayHeight() / 4;
+    oled->setFont(schermen[s].groot ? u8g2_font_9x15_tf : u8g2_font_6x10_tf);
+    oled->clearBuffer();
+    for (int i = 0; i < 4; i++) oled->drawStr(0, (i + 1) * h - (h > 10 ? 3 : 1), regel[i].c_str());
+    oled->sendBuffer();
+  }
 }
 
 // ---------- Start ----------
@@ -562,7 +545,7 @@ void setup() {
   speelRij = xQueueCreate(PLEKKEN + 2, sizeof(int));
   algemeenMonitor();
 
-  oledStart();
+  schermenStart();
   prefs.begin("spreker", false);
   if (VIA_USB && prefs.getInt("config", -1) != VOLUME) {   // andere waarde in config.h gaat voor op de opdracht "volume"
     prefs.putInt("config", VOLUME);
