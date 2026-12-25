@@ -257,8 +257,8 @@ Een knop op IN/UIT 1 of 2 (keuze `3` in `config.h`) stuurt `aan` of `uit` naar `
 | 1 lichtkrant | `mosquitto_pub -t esp/cmd/esp_lichtkrant_kazerne -m "melding Dit is een test"` |
 | alle sprekers | `mosquitto_pub -t esp/cmd/spreker -m "melding Dit is een test"` |
 
-`test.sh` stuurt dit. De lichtkranten knipperen alleen met de leds, de spreker blijft stil:
+`test.sh` stuurt dit, met de tijd van nu in de tekst. De lichtkranten knipperen alleen met de leds, de spreker blijft stil:
 
 ```json
-{"id": "test-1798117331", "tijd": "2026-12-24T14:02:11+01:00", "unix": 1798117331, "types": ["test"], "doe": ["led-indicatie"], "titel": "Testbericht", "prio": 1, "prio_tekst": "P 1", "homealarm": "alert_test", "tekst": "P 1 TESTBERICHT van de Pi, geen echte melding", "spraak": "Testbericht van de Pi, geen echte melding", "capcodes": [], "voertuigen": [], "ruw": ""}
+{"id": "test-1798117331", "tijd": "2026-12-24T14:02:11+01:00", "unix": 1798117331, "types": ["test"], "doe": ["led-indicatie"], "titel": "Testbericht", "prio": 1, "prio_tekst": "P 1", "homealarm": "alert_test", "tekst": "P 1 TESTBERICHT 14:02:11 van de Pi, geen echte melding", "spraak": "Testbericht 14:02:11 van de Pi, geen echte melding", "capcodes": [], "voertuigen": [], "ruw": ""}
 ```
