@@ -15,7 +15,7 @@ Leest P2000-meldingen voor over 4 speakers, alleen als het licht aan is. De Pi m
 | Verbinding: wifi, MQTT, ntfy, leds en storingen | [docs/verbinding.md](docs/verbinding.md) |
 | Berichten: voorbeelden van alles wat je kunt sturen | [docs/berichten.md](docs/berichten.md) |
 | Product: aansluiten, instellen en opdrachten | [docs/product.md](docs/product.md) |
-| Print v1.1: solderen en bestellen | [print-v1.1/](print-v1.1/README.md), oude print: [print/](print/README.md) |
+| Print v1.1: solderen en bestellen | [print/](print/README.md) |
 | 3D-geprint kastje | [behuizing/](behuizing/README.md) |
 | Onderdelen, prijzen en links | [BESTELLIJST.md](BESTELLIJST.md) |
 | Wijzigingen | [CHANGELOG.md](CHANGELOG.md) |

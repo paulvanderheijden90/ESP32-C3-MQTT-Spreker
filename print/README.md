@@ -1,32 +1,33 @@
-# Print v1.0
+# Print v1.1
 
-> **Oude print.** Bestel [print v1.1](../print-v1.1/README.md): 100 × 60 mm. Deze map is voor wie v1.0 al heeft.
+Print voor de ESP32-C3 met alles erop: de buck-module voor 5 V, de PCM5102-audiomodule, een schakelaar voor de 12 V van de versterker, 3 leds, lichtsensor, 2 in- of uitgangen en alle vrije pinnen. Alle kabels naar buiten zitten achter, de leds en LDR voor.
 
-Print voor de ESP32-C3 met alles erop: de buck-module voor 5 V, de PCM5102-audiomodule, een schakelaar voor de 12 V van de versterker, 3 leds, lichtsensor, 2 in- of uitgangen en alle vrije pinnen. 103,5 × 60 mm, 2 lagen. Alle kabels naar buiten zitten achter, de leds en LDR voor.
+100 × 60 mm, 2 lagen. Alle P2000-prints hebben deze maat, met de schroefgaten op dezelfde plek: 92 × 52 mm hart op hart, 4 mm van de rand.
 
-![Aansluitschema](P2000-Spreker-print-v1.0-aansluitschema.png)
+![Aansluitschema](P2000-Spreker-print-v1.1-aansluitschema.png)
 
-> **Nog niet gemaakt en getest.** De print is met de computer gecontroleerd: alles is verbonden en er zijn geen kortsluitingen. De maten van de modules komen van de foto's en winkelpagina's. **Print eerst de afdruk op ware grootte en leg je eigen PCM5102 en buck erop**, vóór je bestelt. Bestel het kleinste aantal.
+> **Geen 230V op deze print.** Alleen 12V, met een zekering van 5 A traag in de plusdraad.
 
-> **Geen 230 V op deze print.** Alleen 12 V, met een zekering in de plusdraad.
+> **Nog niet gemaakt en getest.** Met de computer gecontroleerd: geen open verbindingen of kortsluitingen, en de schakeling is nagelopen. Print eerst `P2000-Spreker-print-v1.1-ware-grootte.pdf` op 100% en leg je onderdelen erop. Bestel daarna het kleinste aantal.
 
 ## Bestanden
 
 | Bestand | Waarvoor |
 | --- | --- |
-| `P2000-Spreker-print-v1.0.kicad_pcb` | ontwerp (KiCad), ook om te bestellen bij Aisler |
-| `P2000-Spreker-print-v1.0-gerber.zip` | bestellen bij bijvoorbeeld JLCPCB |
-| `P2000-Spreker-print-v1.0-soldeerplan.pdf` | **soldeerplan**, stap voor stap met plaatjes |
-| `P2000-Spreker-print-v1.0-ware-grootte.pdf` | op papier printen om te passen, vóór je bestelt |
-| `P2000-Spreker-print-v1.0-aansluitschema.pdf` | aansluitschema om te printen |
-| `P2000-Spreker-print-v1.0-onderdelen.csv` | onderdelenlijst, zie ook de [bestellijst](../BESTELLIJST.md) |
-| `P2000-Spreker-print-v1.0.png` | voor- en achterkant |
+| `P2000-Spreker-print-v1.1-gerber.zip` | bestellen bij bijvoorbeeld JLCPCB |
+| `P2000-Spreker-print-v1.1.kicad_pcb` | ontwerp (KiCad), ook om te bestellen bij Aisler |
+| `P2000-Spreker-print-v1.1-ware-grootte.pdf` | op papier printen om te passen, vóór je bestelt |
+| `P2000-Spreker-print-v1.1-aansluitschema.pdf` | aansluitschema om te printen |
+| `P2000-Spreker-print-v1.1.png` | voor- en achterkant |
+| `P2000-Spreker-print-v1.0-soldeerplan.pdf` | soldeerplan, stap voor stap |
 
-## Print bestellen
+De pdf op ware grootte heeft nog niet alle opdruk. De maten en plekken kloppen.
 
-2 lagen, 103,5 × 60 mm, 1,6 mm dik, 1 oz (35 µm) koper, HASL loodvrij. Onderdelen niet laten plaatsen.
+Onderdelen: zie de [bestellijst](../BESTELLIJST.md).
 
-**Bij Aisler:** upload het `.kicad_pcb`-bestand, kies *Beautiful Boards* en 1.6mm HASL Lead Free.
+## Bestellen
+
+Upload `P2000-Spreker-print-v1.1-gerber.zip`: 2 lagen, 100 × 60 mm, 1,6 mm dik, 1 oz koper, HASL loodvrij. Bij Aisler kan ook het `.kicad_pcb`-bestand.
 
 ## Welke ESP
 
@@ -101,3 +102,7 @@ Elk met 3,3 V, GND en 5 V eronder. **Nooit 5 V op de IO-rij.** Sluit niet twee d
 - **C1, C2, C3**: houden de spanning rustig.
 - **R1, R3**: voorschakelweerstanden van de leds. **R2**: hoort bij de LDR.
 - **R4, R5**: begrenzen de stroom bij IN/UIT. **R6, R7**: houden de pin laag, dus een uitgang blijft uit tijdens het opstarten.
+
+## Solderen
+
+Volg het [soldeerplan](P2000-Spreker-print-v1.0-soldeerplan.pdf). Het is van print v1.0, maar de volgorde en de onderdelen zijn gelijk. Alles rechts van de ESP zit op v1.1 3,5 mm meer naar links.
