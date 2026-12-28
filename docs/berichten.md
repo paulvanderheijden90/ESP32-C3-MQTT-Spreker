@@ -1,4 +1,4 @@
-# Berichten 1.0.0
+# Berichten 1.0.1
 
 Alles wat de Pi en de bordjes naar elkaar sturen, met voorbeelden. Dit bestand is gelijk in Rpi-P2000-home en de drie ESP32-projecten.
 
