@@ -3,7 +3,7 @@
 ## 1.0.1 - 28 december 2026
 
 - De blauwe led op het bordje doet nu precies hetzelfde als LED 1: aan bij verbinding met MQTT, knipperen zonder wifi en stroboscoop bij een bericht. Zo zie je de status ook als de ESP los draait.
-- Print v1.1, in de map `print-v1.1`: 100 × 60 mm, met de schroefgaten op dezelfde plek als bij de andere projecten. Er staat meer uitleg op, zoals MQTT en NTFY bij de leds. Print v1.0.1 is vervallen, bestel die niet.
+- Print v1.1, in de map `print`: 100 × 60 mm, met de schroefgaten op dezelfde plek als bij de andere projecten. Er staat meer uitleg op, zoals MQTT en NTFY bij de leds. Print v1.0.1 is vervallen, bestel die niet.
 
 ## Alleen op de Pi - 24 december 2026
 
