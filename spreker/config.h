@@ -30,7 +30,7 @@
 
 // ---------- Geluid ----------
 #define VOLUME         40     // 0 tot en met 100. Begin laag! Ook met de opdracht "volume 40"
-#define TOON_AAN       1      // 1 = kazerne-alarm vooraf (bij het regionale proefalarm 4 piepjes), 0 = geen toon
+#define TOON_AAN       2      // vooraf: 0 = geen toon, 1 = kazerne-alarm, 2 = riedeltje (bij het regionale proefalarm altijd 4 piepjes)
 #define HERHALEN       2      // zo vaak wordt een melding voorgelezen
 
 // ---------- Versterker (12V via de print, pin 2) ----------

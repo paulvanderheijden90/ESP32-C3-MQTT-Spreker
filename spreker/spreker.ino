@@ -18,7 +18,7 @@
 // ============================================================
 
 #define PROJECT     "Spreker"
-#define VERSIE      "1.0.1"       // hoger maken = alle bordjes halen hem op
+#define VERSIE      "1.0.2"       // hoger maken = alle bordjes halen hem op
 #define UPDATE_REPO "ESP32-C3-MQTT-Spreker"
 
 #include <LittleFS.h>
@@ -33,7 +33,7 @@
 #include "algemeen.h"
 
 GETAL(volume,     VOLUME,              0, 100)
-GETAL(toonAan,    TOON_AAN,            0, 1)
+GETAL(toonAan,    TOON_AAN,            0, 2)
 GETAL(herhalen,   HERHALEN,            1, 5)
 GETAL(ampSchakel, VERSTERKER,          0, 1)
 GETAL(ampStartMs, VERSTERKER_START_MS, 0, 10000)
@@ -60,7 +60,7 @@ enum Staat { VRIJ, ONTVANGT, KLAAR, SPEELT };
 struct Plek { volatile Staat staat; uint32_t bytes; uint16_t rate; bool proef; };
 const int PLEKKEN = 4;
 Plek plek[PLEKKEN] = {};
-QueueHandle_t speelRij;                         // nummers van plekken die klaar zijn, -1 = alleen toon, -2 = alleen piepjes
+QueueHandle_t speelRij;                         // nummers van plekken die klaar zijn, -1 = alleen toon, -2 = alleen piepjes, -3 = alleen riedeltje
 
 SemaphoreHandle_t audioSlot;                    // MQTT en ntfy schrijven om de beurt
 Preferences prefs;
@@ -388,6 +388,33 @@ void piepjesSpelen(uint32_t rate) {
   stilte(rate, 350);
 }
 
+// Riedeltje: vijf keer 5 korte tonen achter elkaar (ZVEI, 70 ms per toon), met dezelfde golf als de piepjes
+const uint16_t RIEDEL_HZ[5][5] = {
+  { 1830, 2200, 2400, 2600, 2400 },
+  { 1830, 2200, 2400, 1160, 2400 },
+  { 1830, 2200, 2400, 1160, 1060 },
+  { 1830, 2200, 1160, 2600, 1670 },
+  { 1830, 2200, 1160, 2600, 2000 } };
+const int RIEDEL_MS = 70, RIEDEL_PAUZE_MS = 250;
+
+void riedeltjeSpelen(uint32_t rate) {
+  int n = rate * RIEDEL_MS / 1000, rand = rate / 330;
+  for (int groep = 0; groep < 5; groep++) {
+    for (int toon = 0; toon < 5; toon++) {
+      uint32_t fase = 0, stap = (uint32_t)(RIEDEL_HZ[groep][toon] * (4294967296.0f / rate));
+      for (int i = 0; i < n; i++) {
+        fase += stap;
+        int32_t s = piepGolf[fase >> 24];
+        if (i < rand) s = s * i / rand;         // zacht beginnen en eindigen, dan tikt het niet
+        if (n - i < rand) s = s * (n - i) / rand;
+        sample(s);
+      }
+    }
+    stilte(rate, RIEDEL_PAUZE_MS);
+  }
+  stilte(rate, 350);
+}
+
 const int16_t STAPPEN[89] = {
   7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97,
   107, 118, 130, 143, 157, 173, 190, 209, 230, 253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796,
@@ -430,11 +457,12 @@ void speelTaak(void*) {
     if (xQueueReceive(speelRij, &p, portMAX_DELAY) != pdTRUE) continue;
     uint32_t rate = p < 0 ? 22050 : plek[p].rate;
     rateZetten(rate);
-    if (p < 0) {                                // opdracht "toon" of "piepjes"
+    if (p < 0) {                                // opdracht "toon", "piepjes" of "riedeltje"
       spreekt = true;
       ampVraag(ampStartMs);
       ampWacht();
       if (p == -2) piepjesSpelen(rate);
+      else if (p == -3) riedeltjeSpelen(rate);
       else alarmSpelen(rate);
       uitSturen();
       ampVraag(ampNaSec * 1000UL);
@@ -454,6 +482,7 @@ void speelTaak(void*) {
       ampWacht();
       if (toonAan) {
         if (proef) piepjesSpelen(rate);
+        else if (toonAan == 2) riedeltjeSpelen(rate);
         else alarmSpelen(rate);
       }
       for (int i = 0; i < herhalen && goed; i++) {
@@ -487,6 +516,7 @@ void eigenInfo() {
 bool eigenOpdracht(const String& opdracht, const String& rest) {
   if (opdracht == "toon") { int p = -1; xQueueSend(speelRij, &p, 0); }
   else if (opdracht == "piepjes") { int p = -2; xQueueSend(speelRij, &p, 0); }
+  else if (opdracht == "riedeltje") { int p = -3; xQueueSend(speelRij, &p, 0); }
   else if (opdracht == "volume") {
     if (rest.isEmpty() || !isDigit(rest[0])) logf("GELUID", "volume is %d, kies 0 tot en met 100, bijvoorbeeld: volume 40", volume);
     else {
@@ -499,6 +529,7 @@ bool eigenOpdracht(const String& opdracht, const String& rest) {
   else if (opdracht == "melding") logf("OPDRACHT", "voorlezen doet de Pi: stuur dit via MQTT naar esp/cmd/spreker");
   else if (opdracht == "help") {
     logf("OPDRACHT", "  toon            kazerne-alarm afspelen, ook in het donker");
+    logf("OPDRACHT", "  riedeltje       riedeltje afspelen, ook in het donker");
     logf("OPDRACHT", "  piepjes         4 piepjes van het proefalarm afspelen, ook in het donker");
     logf("OPDRACHT", "  volume <0-100>  volume, wordt onthouden");
     logf("OPDRACHT", "  versterker <s>  12V van de versterker aan, om te testen");

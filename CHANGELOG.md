@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 - 28 december 2026
+
+- Nieuw geluid vooraf: het riedeltje, vijf keer 5 korte tonen. Het kazerne-alarm blijft erin. Kies met `TOON_AAN` in `config.h`: `1` = kazerne-alarm, `2` = riedeltje (nieuwe standaard).
+- Opdracht `riedeltje` om het te beluisteren. `toon` speelt nog steeds het kazerne-alarm.
+- Een bordje dat al ingesteld is houdt na de update zijn oude keuze. Het riedeltje kiezen: 1 keer uploaden via USB.
+
 ## 1.0.1 - 28 december 2026
 
 - De blauwe led op het bordje doet nu precies hetzelfde als LED 1: aan bij verbinding met MQTT, knipperen zonder wifi en stroboscoop bij een bericht. Zo zie je de status ook als de ESP los draait.
