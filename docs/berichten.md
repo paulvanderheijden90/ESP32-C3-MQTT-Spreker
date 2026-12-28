@@ -1,4 +1,4 @@
-# Berichten 1.0.1
+# Berichten 1.0.2
 
 Alles wat de Pi en de bordjes naar elkaar sturen, met voorbeelden. Dit bestand is gelijk in Rpi-P2000-home en de drie ESP32-projecten.
 
@@ -244,8 +244,13 @@ online
 14:02:26 +02:14:00 [RELAIS ] uit
 14:05:00 +02:16:34 [OPDRACHT] > ldr
 14:05:00 +02:16:34 [OPDRACHT] LDR 1650 van 4095: licht (licht boven 800, donker onder 500), sensor staat aan
+22:10:03 +10:21:37 [LICHT  ] het wordt donker (waarde 480), pas na 30 s donker gaat hij uit
+22:10:32 +10:22:06 [LICHT  ] het is donker (waarde 210)
+22:41:15 +10:52:49 [LICHT  ] het is licht (waarde 1650)
 offline
 ```
+
+Wordt het licht of donker, dan staat dat binnen ongeveer 1 seconde in het logboek, op USB en via MQTT. Uitgaan doet hij pas als het `DONKER_SEC` donker is. Wordt het eerder weer licht, dan staat er `het is weer licht`. Met `LICHTSENSOR` op `0` meet hij niet.
 
 Een knop op IN/UIT 1 of 2 (keuze `3` in `config.h`) stuurt `aan` of `uit` naar `esp/status/<naam>/in1` of `in2`.
 

@@ -16,7 +16,7 @@
 // ============================================================
 #pragma once
 
-#define ALGEMEEN_VERSIE "1.0.1"
+#define ALGEMEEN_VERSIE "1.0.2"
 
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
@@ -610,6 +610,7 @@ int ldrLees() {
 void lichtMeten() {
   static uint32_t vorige = 0;
   static int teller = donkerSec;              // eerste meting na het opstarten telt meteen
+  static bool gemeld = false;                 // "het wordt donker" staat al in het logboek
   if (!lichtsensor || millis() - vorige < 1000) return;
   if (ledFlits) return;                       // niet meten tijdens een flits van de leds
   vorige = millis();
@@ -617,8 +618,17 @@ void lichtMeten() {
   ldrWaarde = waarde;
   bool wil = licht ? waarde >= ldrDonker : waarde > ldrLicht;
   teller = (wil == licht) ? 0 : teller + 1;
+  // Donker meteen melden, uitgaan pas na donkerSec. Rond de grens niet elke seconde een regel.
+  if (licht && !wil && teller < donkerSec && !gemeld) {
+    gemeld = true;
+    logf("LICHT", "het wordt donker (waarde %d), pas na %d s donker gaat hij uit", waarde, donkerSec);
+  } else if (licht && gemeld && waarde > ldrLicht) {
+    gemeld = false;
+    logf("LICHT", "het is weer licht (waarde %d), hij blijft aan", waarde);
+  }
   if (teller == 0 || (!wil && teller < donkerSec)) return;   // licht: meteen aan, donker: pas na donkerSec uit
   teller = 0;
+  gemeld = false;
   licht = wil;
   logf("LICHT", "%s (waarde %d)", licht ? "het is licht" : "het is donker", waarde);
   if (!licht && !nachtActief) for (int i = 0; i < 2; i++) uitTot[i] = millis();

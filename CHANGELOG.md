@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3 - 28 december 2026
+
+- Wordt het donker, dan staat dat nu meteen in de seriële monitor en op `esp/status/<APPARAAT>`. Eerst kwam die regel pas na `DONKER_SEC` (30 seconden). Wordt het eerder weer licht, dan zie je dat ook. Uitgaan doet hij nog steeds pas na `DONKER_SEC`.
+
 ## 1.0.2 - 28 december 2026
 
 - Nieuw geluid vooraf: het riedeltje, vijf keer 5 korte tonen. Het kazerne-alarm blijft erin. Kies met `TOON_AAN` in `config.h`: `1` = kazerne-alarm, `2` = riedeltje (nieuwe standaard).
