@@ -1,4 +1,6 @@
-# Print v1.0.1
+# Print v1.0
+
+> **Oude print.** Bestel [print v1.1](../print-v1.1/README.md): 100 × 60 mm. Deze map is voor wie v1.0 al heeft.
 
 Print voor de ESP32-C3 met alles erop: de buck-module voor 5 V, de PCM5102-audiomodule, een schakelaar voor de 12 V van de versterker, 3 leds, lichtsensor, 2 in- of uitgangen en alle vrije pinnen. 103,5 × 60 mm, 2 lagen. Alle kabels naar buiten zitten achter, de leds en LDR voor.
 
@@ -10,17 +12,15 @@ Print voor de ESP32-C3 met alles erop: de buck-module voor 5 V, de PCM5102-audio
 
 ## Bestanden
 
-Op v1.0.1 staat meer uitleg dan op v1.0: bij de aansluitingen, en op de achterkant wat de leds betekenen. Alleen de opdruk is anders. Sporen, gaten en onderdelen zijn gelijk, dus de bestanden met v1.0 in de naam gelden ook voor v1.0.1.
-
 | Bestand | Waarvoor |
 | --- | --- |
-| `P2000-Spreker-print-v1.0.1.kicad_pcb` | ontwerp (KiCad), ook om te bestellen bij Aisler |
-| `P2000-Spreker-print-v1.0.1-gerber.zip` | bestellen bij bijvoorbeeld JLCPCB |
+| `P2000-Spreker-print-v1.0.kicad_pcb` | ontwerp (KiCad), ook om te bestellen bij Aisler |
+| `P2000-Spreker-print-v1.0-gerber.zip` | bestellen bij bijvoorbeeld JLCPCB |
 | `P2000-Spreker-print-v1.0-soldeerplan.pdf` | **soldeerplan**, stap voor stap met plaatjes |
 | `P2000-Spreker-print-v1.0-ware-grootte.pdf` | op papier printen om te passen, vóór je bestelt |
 | `P2000-Spreker-print-v1.0-aansluitschema.pdf` | aansluitschema om te printen |
 | `P2000-Spreker-print-v1.0-onderdelen.csv` | onderdelenlijst, zie ook de [bestellijst](../BESTELLIJST.md) |
-| `P2000-Spreker-print-v1.0.1.png` | voor- en achterkant |
+| `P2000-Spreker-print-v1.0.png` | voor- en achterkant |
 
 ## Print bestellen
 

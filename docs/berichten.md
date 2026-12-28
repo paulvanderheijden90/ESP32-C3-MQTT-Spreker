@@ -195,7 +195,7 @@ Gebruik nooit `-r`: dan blijft de opdracht op de broker staan. Je kunt opdrachte
 | `info` | versies, chip en instellingen |
 | `ldr` | lichtsensor nu meten |
 | `update` | nu kijken of er een nieuwe versie is |
-| `uit1 10`, `uit2 10` | uitgang 10 seconden aan, `0` = uit (niet bij Lichtkrant Klein) |
+| `uit1 10`, `uit2 10` | uitgang 10 seconden aan, `0` = uit (Lichtkrant Klein: alleen met print v1.1) |
 | `herstart` | opnieuw opstarten |
 
 ### Lichtkranten
