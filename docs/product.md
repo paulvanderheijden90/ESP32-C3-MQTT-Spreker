@@ -22,7 +22,7 @@ P2000/melding ──> pi/p2000_spraak.py ──> MQTT en ntfy ──> ESP32-C3 �
 
 ## Aansluiten
 
-![Aansluitschema](../print/P2000-Spreker-print-v1.0-aansluitschema.png)
+![Aansluitschema](../print-v1.1/P2000-Spreker-print-v1.1-aansluitschema.png)
 
 | Van | Naar | Pin van de ESP32-C3 |
 | --- | --- | --- |
