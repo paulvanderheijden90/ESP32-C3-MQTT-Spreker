@@ -1,4 +1,4 @@
-# Verbinding 1.1.0
+# Verbinding 1.0.1
 
 Dit deel is in alle P2000-projecten op een ESP32-C3 precies gelijk: [Lichtkrant Klein](https://github.com/paulvanderheijden90/ESP32-C3-MQTT-Lichtkrant-Klein), [Lichtkrant Groot](https://github.com/paulvanderheijden90/ESP32-C3-MQTT-Lichtkrant-Groot) en [Spreker](https://github.com/paulvanderheijden90/ESP32-C3-MQTT-Spreker). De code staat in `algemeen.h` en `bijwerken.h`. Wat het product zelf doet, staat in [product.md](product.md).
 

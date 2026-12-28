@@ -16,7 +16,7 @@
 // ============================================================
 #pragma once
 
-#define ALGEMEEN_VERSIE "1.1.0"
+#define ALGEMEEN_VERSIE "1.0.1"
 
 #include <WiFi.h>
 #include <WiFiClientSecure.h>

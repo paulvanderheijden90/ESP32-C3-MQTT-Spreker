@@ -2,7 +2,7 @@
 
 Leest P2000-meldingen voor over 4 speakers, alleen als het licht aan is. De Pi maakt het geluid (stem Pim), de ESP32-C3 speelt het af. Hoort bij [Rpi-P2000-home](https://github.com/paulvanderheijden90/Rpi-P2000-home) (privé).
 
-**Versie 1.1.0** · verbindingscode 1.1.0
+**Versie 1.0.1** · verbindingscode 1.1.0
 
 ![Kastje](behuizing/img/kastje-print.png)
 
