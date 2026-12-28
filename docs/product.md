@@ -22,7 +22,7 @@ P2000/melding ──> pi/p2000_spraak.py ──> MQTT en ntfy ──> ESP32-C3 �
 
 ## Aansluiten
 
-![Aansluitschema](../print/P2000-Spreker-print-v1.1-aansluitschema.png)
+![Aansluitschema](../print/P2000-Spreker-print-v1.0-aansluitschema.png)
 
 | Van | Naar | Pin van de ESP32-C3 |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ P2000/melding ──> pi/p2000_spraak.py ──> MQTT en ntfy ──> ESP32-C3 �
 
 **Let op**
 
-- **Zet eerst de buck-module op 5,0 V**, met JP1 en JP2 eraf en zonder ESP. Zie het [soldeerplan](../print/P2000-Spreker-print-v1.0-soldeerplan.pdf).
+- **Zet eerst de buck-module op 5,0 V**, met JP1 en JP2 eraf en zonder ESP. Zie het [soldeerplan](../print/P2000-Spreker-soldeerplan-eerdere-print.pdf).
 - Haal jumper JP1 eraf voordat je USB insteekt.
 - Meet plus en min van de versterkerplug na voordat je hem insteekt.
 - Per kanaal precies 2 speakers van 8 Ω (samen 4 Ω). Verbind de min van een speaker nooit met GND, en links nooit met rechts.

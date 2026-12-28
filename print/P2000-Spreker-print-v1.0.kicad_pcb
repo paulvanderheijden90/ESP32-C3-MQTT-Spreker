@@ -6,7 +6,7 @@
 
   (paper "A4")
   (title_block
-    (rev "1.1")
+    (rev "1.0")
   )
 
   (layers
@@ -3794,7 +3794,7 @@
   (gr_text "JP1: 5V NAAR DE ESP. ERAF BIJ USB" (at 198.45 108.5) (layer "B.SilkS") (tstamp f09fd25a-39b0-401b-8180-d4ff6f608465)
     (effects (font (size 1 1) (thickness 0.155)) (justify left mirror))
   )
-  (gr_text "P2000 Spreker  print v1.1" (at 147.65 113.5) (layer "B.SilkS") (tstamp f692fb9b-4aa9-49c4-9e75-613c8b7c7f3f)
+  (gr_text "P2000 Spreker  print v1.0" (at 147.65 113.5) (layer "B.SilkS") (tstamp f692fb9b-4aa9-49c4-9e75-613c8b7c7f3f)
     (effects (font (size 1.5 1.5) (thickness 0.224999)) (justify mirror))
   )
   (gr_text "R7 10k" (at 140.08 147.6) (layer "F.SilkS") (tstamp 023093db-096f-48dd-a818-e6176e00fba5)
@@ -4169,7 +4169,7 @@
   (gr_text "5V" (at 180.6 152.6) (layer "F.SilkS") (tstamp dfd75fa0-b763-4b3a-b8bf-a5954f5ed4ce)
     (effects (font (size 0.85 0.85) (thickness 0.1275)))
   )
-  (gr_text "P2000 Spreker v1.1" (at 120 150.6) (layer "F.SilkS") (tstamp e0330016-b7ab-444c-8f85-baffce86edda)
+  (gr_text "P2000 Spreker v1.0" (at 120 150.6) (layer "F.SilkS") (tstamp e0330016-b7ab-444c-8f85-baffce86edda)
     (effects (font (size 1.5 1.5) (thickness 0.224999)))
   )
   (gr_text "3V3" (at 174.22 152.6) (layer "F.SilkS") (tstamp e1a1bf8f-d856-4a3d-ac86-31ce24ad0582)

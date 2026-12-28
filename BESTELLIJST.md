@@ -16,11 +16,11 @@ Prijzen gezien in december 2026, zonder verzendkosten. Voorraad en prijs kunnen 
 
 Samen € 30,60, zonder de PCM5102 en de buck.
 
-## 2. Voor print v1.1
+## 2. Voor print v1.0
 
 | ✓ | Plek | Aantal | Onderdeel | Prijs | Link |
 | --- | --- | --- | --- | --- | --- |
-| ☐ | print | 1 | Print v1.1, 100 × 60 mm (zie print/README.md) | niet nagekeken | Aisler of JLCPCB |
+| ☐ | print | 1 | Print v1.0, 100 × 60 mm (zie print/README.md) | niet nagekeken | Aisler of JLCPCB |
 | ☐ | Q3 | 1 | P-MOSFET IRF4905, TO-220 (schakelt de versterker) | € 1,50 | [TinyTronics](<https://www.tinytronics.nl/en/components/mosfets-fets/irf4905pbf-p-channel-mosfet-55v-74a>) |
 | ☐ | Q1 | 1 | Transistor BC557 (PNP), TO-92 | niet nagekeken |  |
 | ☐ | Q2 | 1 | Transistor SS8050 (NPN), TO-92 | niet nagekeken |  |
