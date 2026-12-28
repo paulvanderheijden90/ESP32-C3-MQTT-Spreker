@@ -1,4 +1,4 @@
-# Spreker 1.0.1
+# Spreker 1.0.2
 
 Alles wat alleen bij dit product hoort. Wifi, MQTT, ntfy en leds staan in [verbinding.md](verbinding.md), voorbeelden van alle berichten in [berichten.md](berichten.md).
 
@@ -10,7 +10,7 @@ P2000/melding ──> pi/p2000_spraak.py ──> MQTT en ntfy ──> ESP32-C3 �
 
 | Bericht | Wat je hoort | Uitgang "bij elke melding" |
 | --- | --- | --- |
-| uitruk Steenbergen | kazerne-alarm, dan 2 keer de tekst | aan |
+| uitruk Steenbergen | riedeltje of kazerne-alarm (`TOON_AAN`), dan 2 keer de tekst | aan |
 | regionaal proefalarm | 4 piepjes, dan 2 keer een vaste zin | **uit** |
 
 - Alle meldingen staan op `P2000/melding`. Een uitruk van Steenbergen (`brwstb`) en het regionale proefalarm (`proef`) leest hij voor, de rest niet. Ook een melding met alleen `homealarm` niet.
@@ -60,7 +60,7 @@ Deel PRODUCT in `config.h`:
 | Instelling | Standaard | Wat |
 | --- | --- | --- |
 | `VOLUME` | `40` | 0 tot en met 100, begin laag |
-| `TOON_AAN` | `1` | alarm of piepjes vooraf |
+| `TOON_AAN` | `2` | vooraf: `0` geen toon, `1` kazerne-alarm, `2` riedeltje. Het proefalarm houdt bij `1` en `2` zijn piepjes |
 | `HERHALEN` | `2` | zo vaak wordt de tekst voorgelezen |
 | `VERSTERKER` | `1` | `1` = alleen aan bij een melding, `0` = altijd aan |
 | `VERSTERKER_START_MS` | `1500` | opstarttijd. Mis je het begin: hoger |
@@ -89,6 +89,7 @@ Naast die voor [alle bordjes](berichten.md#alle-bordjes):
 | Opdracht | Wat |
 | --- | --- |
 | `toon` | kazerne-alarm afspelen, ook in het donker |
+| `riedeltje` | riedeltje afspelen, ook in het donker |
 | `piepjes` | piepjes van het proefalarm, ook in het donker |
 | `volume 40` | volume, wordt onthouden |
 | `versterker 10` | 12 V van de versterker 10 seconden aan |
