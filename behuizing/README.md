@@ -1,6 +1,6 @@
 # Kastje voor de spreker
 
-> **Meet eerst of print v1.1 past.** Dit kastje is gemaakt voor print v1.0 (103,5 × 60 mm). Print v1.1 is 100 × 60 mm en de schroefgaten zitten iets anders.
+> **Meet eerst of de print past.** Dit kastje is gemaakt voor een eerdere print van 103,5 × 60 mm. Print v1.0 is 100 × 60 mm en de schroefgaten zitten iets anders.
 
 Voor de print. De versterker AK170 heeft een eigen metalen behuizing en staat 2 meter verderop bij de speakers.
 
