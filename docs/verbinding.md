@@ -1,4 +1,4 @@
-# Verbinding 1.0.0
+# Verbinding 1.1.0
 
 Dit deel is in alle P2000-projecten op een ESP32-C3 precies gelijk: [Lichtkrant Klein](https://github.com/paulvanderheijden90/ESP32-C3-MQTT-Lichtkrant-Klein), [Lichtkrant Groot](https://github.com/paulvanderheijden90/ESP32-C3-MQTT-Lichtkrant-Groot) en [Spreker](https://github.com/paulvanderheijden90/ESP32-C3-MQTT-Spreker). De code staat in `algemeen.h` en `bijwerken.h`. Wat het product zelf doet, staat in [product.md](product.md).
 
@@ -58,6 +58,8 @@ Bij een upload via USB bewaart het bordje alles uit die twee bestanden. Een upda
 | om en om knipperen | hij haalt een update op |
 | 10 seconden snel flitsen | er komt een bericht binnen |
 | 3 trage flitsen | testoproep (alleen de lichtkranten) |
+
+De blauwe led op het bordje zelf (pin 8) doet precies hetzelfde als LED 1. Zo zie je de status ook als de ESP los draait, zonder print. Een Super Mini met een kleurenled op pin 8 laat dit niet zien.
 
 ## Bijwerken
 

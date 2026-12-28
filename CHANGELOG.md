@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0 - 28 december 2026
+
+- De blauwe led op het bordje doet nu precies hetzelfde als LED 1: aan bij verbinding met MQTT, knipperen zonder wifi en stroboscoop bij een bericht. Zo zie je de status ook als de ESP los draait.
+
 ## Alleen op de Pi - 24 december 2026
 
 De code van het bordje blijft 1.0.0.

@@ -16,7 +16,7 @@
 // ============================================================
 #pragma once
 
-#define ALGEMEEN_VERSIE "1.0.0"
+#define ALGEMEEN_VERSIE "1.1.0"
 
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
@@ -220,6 +220,7 @@ char updateNieuw[16] = "";                       // de versie die hij ophaalt
 volatile bool mqttRust = true, ntfyRust = true;  // de netwerktaken staan stil
 
 volatile uint32_t knipperTot = 0, testTot = 0;   // tot dan flitsen de leds
+bool ledFlits = false;                     // de leds zijn nu aan door een flits
 volatile uint32_t uitTot[2] = {0, 0};      // tot dan is uitgang 1 of 2 aan
 volatile bool nachtActief = false;          // wat nu aan is mag in het donker aan blijven
 volatile bool uitVast[2] = {false, false}; // uitgang blijft aan zolang dit true is
@@ -610,7 +611,7 @@ void lichtMeten() {
   static uint32_t vorige = 0;
   static int teller = donkerSec;              // eerste meting na het opstarten telt meteen
   if (!lichtsensor || millis() - vorige < 1000) return;
-  if (digitalRead(PIN_LED_INTERN) == LOW) return;   // niet meten tijdens een flits van de leds
+  if (ledFlits) return;                       // niet meten tijdens een flits van de leds
   vorige = millis();
   int waarde = ldrLees();
   ldrWaarde = waarde;
@@ -657,7 +658,7 @@ void inUitStap() {
   }
 }
 
-// ---------- LED 1 = MQTT, LED 2 = ntfy ----------
+// ---------- LED 1 = MQTT, LED 2 = ntfy, interne led = zelfde als LED 1 ----------
 void ledStap() {
   uint32_t fase = millis() % 600;              // stroboscoop: 2 korte flitsen, dan pauze
   bool knipper = (nogBezig(knipperTot) && (fase < 60 || (fase >= 150 && fase < 210)))
@@ -668,7 +669,8 @@ void ledStap() {
   else if (WiFi.status() != WL_CONNECTED) led1 = led2 = millis() % 1000 < 500;   // geen wifi
   digitalWrite(PIN_LED1, led1 ? HIGH : LOW);
   digitalWrite(PIN_LED2, led2 ? HIGH : LOW);
-  digitalWrite(PIN_LED_INTERN, knipper ? LOW : HIGH);
+  digitalWrite(PIN_LED_INTERN, led1 ? LOW : HIGH);   // ook te zien als de ESP los draait
+  ledFlits = knipper;
 }
 
 // ---------- Status en opdrachten, via USB en MQTT ----------
