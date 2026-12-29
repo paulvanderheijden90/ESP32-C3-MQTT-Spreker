@@ -243,8 +243,8 @@ online
 14:02:12 +02:13:46 [BERICHT] ook via ntfy binnen
 14:02:26 +02:14:00 [RELAIS ] uit
 14:05:00 +02:16:34 [OPDRACHT] > ldr
-14:05:00 +02:16:34 [OPDRACHT] LDR 1650 van 4095: licht (licht boven 800, donker onder 500), sensor staat aan
-22:10:03 +10:21:37 [LICHT  ] het wordt donker (waarde 480), pas na 30 s donker gaat hij uit
+14:05:00 +02:16:34 [OPDRACHT] LDR 1650 van 4095: licht (licht boven 1000, donker onder 700), sensor staat aan
+22:10:03 +10:21:37 [LICHT  ] het wordt donker (waarde 680), pas na 30 s donker gaat hij uit
 22:10:32 +10:22:06 [LICHT  ] het is donker (waarde 210)
 22:41:15 +10:52:49 [LICHT  ] het is licht (waarde 1650)
 offline

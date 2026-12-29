@@ -15,8 +15,8 @@
 
 // ---------- Lichtsensor ----------
 #define LICHTSENSOR   1      // 1 = in het donker uit, 0 = altijd aan
-#define LDR_LICHT     800    // daarboven is het licht (0..4095). Meten: opdracht "ldr"
-#define LDR_DONKER    500    // daaronder is het donker (lager dan LDR_LICHT)
+#define LDR_LICHT     1000   // daarboven is het licht (0..4095). Meten: opdracht "ldr"
+#define LDR_DONKER    700    // daaronder is het donker (lager dan LDR_LICHT)
 #define DONKER_SEC    30     // zo lang donker voordat hij uitgaat
 
 // ---------- Schermen ----------
