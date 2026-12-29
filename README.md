@@ -1,4 +1,6 @@
-# ESP32-C3 MQTT Spreker
+# OUD - ESP32-C3 MQTT Spreker
+
+> **Deze repo is oud en wordt niet meer bijgewerkt.** Gebruik [ESP32-C3-MQTT-P2000LICHTKRANT](https://github.com/paulvanderheijden90/ESP32-C3-MQTT-P2000LICHTKRANT) en kies daar `SPREKER`.
 
 Leest P2000-meldingen voor over 4 speakers, alleen als het licht aan is. De Pi maakt het geluid (stem Pim), de ESP32-C3 speelt het af. Hoort bij [Rpi-P2000-home](https://github.com/paulvanderheijden90/Rpi-P2000-home) (privé).
 
