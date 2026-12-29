@@ -42,7 +42,7 @@ Bij een upload via USB bewaart het bordje alles uit die twee bestanden. Een upda
 | `UPDATE_AAN` | `1` | `0` = nooit zelf bijwerken |
 | `MAX_OUD_SEC` | `300` (Spreker `120`) | een melding die later binnenkomt wordt overgeslagen |
 | `LICHTSENSOR` | `1` | `0` = altijd aan, ook in het donker |
-| `LDR_LICHT`, `LDR_DONKER` | `800`, `500` | grens licht en donker, meten met opdracht `ldr` |
+| `LDR_LICHT`, `LDR_DONKER` | `1000`, `700` | grens licht en donker, meten met opdracht `ldr` |
 | `DONKER_SEC` | `30` | zo lang donker voordat hij uitgaat. In het logboek staat het meteen |
 | `SCHERM` | `1` | scherm op SDA 5 en SCL 6: `0` geen, `1` schermpje van de C3, `2` 0,96 inch (SSD1306), `3` 1,3 inch (SH1106) |
 | `SCHERM_EXTERN` | `2` | extern scherm, gekruist op SCL 5 en SDA 6: `0` geen, `2` 0,96 inch, `3` 1,3 inch. Zit er geen, dan maakt dat niet uit |

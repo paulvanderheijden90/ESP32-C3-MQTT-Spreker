@@ -1,5 +1,9 @@
 # Changelog
 
+## Alleen instellingen - 29 december 2026
+
+- Nieuwe standaard voor de lichtsensor: licht boven `1000`, donker onder `700` (was `800` en `500`). Een bordje houdt na een update zijn oude grenzen. De nieuwe krijgt het door 1 keer te uploaden via USB.
+
 ## 1.0.3 - 28 december 2026
 
 - Wordt het donker, dan staat dat nu meteen in de seriële monitor en op `esp/status/<APPARAAT>`. Eerst kwam die regel pas na `DONKER_SEC` (30 seconden). Wordt het eerder weer licht, dan zie je dat ook. Uitgaan doet hij nog steeds pas na `DONKER_SEC`.
